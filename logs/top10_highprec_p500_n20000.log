@@ -1,0 +1,87 @@
+Extended PSLQ run
+{
+  "precision": 500,
+  "n_terms": 20000,
+  "a_vals": [
+    1,
+    2,
+    4
+  ],
+  "b_vals": [
+    1,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    11,
+    13,
+    14,
+    15,
+    16
+  ],
+  "pattern_types": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "max_combos": 1000,
+  "started_at": "2026-04-21T21:10:07.831782Z"
+}
+
+Loaded 10 explicit jobs from scripts/jobs/top10_highprec.json
+------------------------------------------------------------
+  Params (4, 1, 2, 13, 4, 9, 4, 16): ✗ No (error: 1.23e-05)
+  Params (4, 1, 2, 13, 4, 16, 4, 9): ✗ No (error: 1.23e-05)
+  Params (4, 1, 4, 9, 2, 13, 4, 16): ✗ No (error: 1.23e-05)
+  Params (4, 1, 4, 9, 4, 16, 2, 13): ✗ No (error: 1.23e-05)
+  Params (4, 1, 4, 16, 2, 13, 4, 9): ✗ No (error: 1.23e-05)
+  Params (4, 1, 4, 16, 4, 9, 2, 13): ✗ No (error: 1.23e-05)
+  Params (4, 1, 1, 16, 2, 9, 4, 7): ✗ No (error: 3.72e-05)
+  Params (4, 1, 1, 16, 4, 7, 2, 9): ✗ No (error: 3.72e-05)
+  Params (4, 1, 2, 9, 1, 16, 4, 7): ✗ No (error: 3.72e-05)
+  Params (4, 1, 2, 9, 4, 7, 1, 16): ✗ No (error: 3.72e-05)
+
+SUMMARY:
+{
+  "meta": {
+    "precision": 500,
+    "n_terms": 20000,
+    "a_vals": [
+      1,
+      2,
+      4
+    ],
+    "b_vals": [
+      1,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      13,
+      14,
+      15,
+      16
+    ],
+    "pattern_types": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "max_combos": 1000,
+    "started_at": "2026-04-21T21:10:07.831782Z",
+    "combos_tested": 10,
+    "duration_s": 0.0010023117065429688,
+    "finished_at": "2026-04-21T21:10:07.832828Z"
+  },
+  "hits": [],
+  "non_hits_count": 10
+}

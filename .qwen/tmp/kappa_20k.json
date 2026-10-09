@@ -1,0 +1,471 @@
+{
+  "config": {
+    "positions": 20000,
+    "margin": 80,
+    "definition": "kappa(n) = r(n) + 1, r = run of 0s/9s starting at digit n+1",
+    "control_digits": 2000
+  },
+  "gates": {
+    "K1_known_answer_chudnovsky_vs_mpmath": {
+      "available": true,
+      "digits": 2000,
+      "equal": true,
+      "first_mismatch_index": null,
+      "ours_head": "141592653589793238462643383279",
+      "mpmath_head": "141592653589793238462643383279"
+    },
+    "K2_planted_boundary": {
+      "1": {
+        "kappa_zeros": 2,
+        "kappa_nines": 2,
+        "expected": 2,
+        "ok": true
+      },
+      "2": {
+        "kappa_zeros": 3,
+        "kappa_nines": 3,
+        "expected": 3,
+        "ok": true
+      },
+      "5": {
+        "kappa_zeros": 6,
+        "kappa_nines": 6,
+        "expected": 6,
+        "ok": true
+      },
+      "11": {
+        "kappa_zeros": 12,
+        "kappa_nines": 12,
+        "expected": 12,
+        "ok": true
+      }
+    },
+    "K3_negative_control": {
+      "next_digit_to_kappa": {
+        "1": 1,
+        "2": 1,
+        "3": 1,
+        "4": 1,
+        "5": 1,
+        "6": 1,
+        "7": 1,
+        "8": 1
+      },
+      "expected_all": 1,
+      "ok": true
+    },
+    "K4_independent_arithmetic": {
+      "1": {
+        "positions_checked": 80,
+        "predicted_positions_in_sample": 40,
+        "mpmath_errors": 1,
+        "errors_outside_prediction": 0,
+        "error_positions": [
+          78
+        ],
+        "sound": true,
+        "fires": true
+      },
+      "2": {
+        "positions_checked": 62,
+        "predicted_positions_in_sample": 22,
+        "mpmath_errors": 4,
+        "errors_outside_prediction": 0,
+        "error_positions": [
+          761,
+          762,
+          763,
+          764
+        ],
+        "sound": true,
+        "fires": true
+      },
+      "3": {
+        "positions_checked": 46,
+        "predicted_positions_in_sample": 6,
+        "mpmath_errors": 3,
+        "errors_outside_prediction": 0,
+        "error_positions": [
+          761,
+          762,
+          763
+        ],
+        "sound": true,
+        "fires": true
+      }
+    },
+    "K5_random_digits_control": {
+      "positions": 100000,
+      "mean_kappa": 1.22217,
+      "expected_mean": 1.222222,
+      "tail": {
+        "1": {
+          "measured_P_kappa_greater": 0.19972,
+          "equidistributed_P": 0.2,
+          "count": 19972,
+          "ok": true
+        },
+        "2": {
+          "measured_P_kappa_greater": 0.02042,
+          "equidistributed_P": 0.02,
+          "count": 2042,
+          "ok": true
+        },
+        "3": {
+          "measured_P_kappa_greater": 0.00186,
+          "equidistributed_P": 0.002,
+          "count": 186,
+          "ok": true
+        },
+        "4": {
+          "measured_P_kappa_greater": 0.00015,
+          "equidistributed_P": 0.0002,
+          "count": 15,
+          "ok": true
+        },
+        "5": {
+          "measured_P_kappa_greater": 2e-05,
+          "equidistributed_P": 2e-05,
+          "count": 2,
+          "ok": true
+        },
+        "6": {
+          "measured_P_kappa_greater": 0.0,
+          "equidistributed_P": 2e-06,
+          "count": 0,
+          "ok": true
+        },
+        "7": {
+          "measured_P_kappa_greater": 0.0,
+          "equidistributed_P": 2e-07,
+          "count": 0,
+          "ok": true
+        }
+      }
+    }
+  },
+  "gates_passed": true,
+  "mode": "measure",
+  "pi": {
+    "seconds_chudnovsky": 0.02,
+    "mean_kappa": 1.22105,
+    "expected_mean_equidistributed": 1.222222,
+    "max_kappa": 7,
+    "counts": {
+      "1": 16026,
+      "2": 3582,
+      "3": 352,
+      "4": 30,
+      "5": 6,
+      "6": 3,
+      "7": 1
+    },
+    "tail": {
+      "1": {
+        "measured_P_kappa_greater": 0.1987,
+        "equidistributed_P": 0.2,
+        "count": 3974
+      },
+      "2": {
+        "measured_P_kappa_greater": 0.0196,
+        "equidistributed_P": 0.02,
+        "count": 392
+      },
+      "3": {
+        "measured_P_kappa_greater": 0.002,
+        "equidistributed_P": 0.002,
+        "count": 40
+      },
+      "4": {
+        "measured_P_kappa_greater": 0.0005,
+        "equidistributed_P": 0.0002,
+        "count": 10
+      },
+      "5": {
+        "measured_P_kappa_greater": 0.0002,
+        "equidistributed_P": 2e-05,
+        "count": 4
+      },
+      "6": {
+        "measured_P_kappa_greater": 5e-05,
+        "equidistributed_P": 2e-06,
+        "count": 1
+      },
+      "7": {
+        "measured_P_kappa_greater": 0.0,
+        "equidistributed_P": 2e-07,
+        "count": 0
+      }
+    },
+    "prefix_maxima": [
+      {
+        "n": 100,
+        "prefix_max_kappa": 3
+      },
+      {
+        "n": 1000,
+        "prefix_max_kappa": 7
+      },
+      {
+        "n": 10000,
+        "prefix_max_kappa": 7
+      }
+    ],
+    "prefix_max_slope_log_kappa_vs_log_n": 0.424,
+    "decades": [
+      {
+        "n_from": 1,
+        "n_to": 9,
+        "mean_kappa": 1.11111,
+        "max_kappa": 2,
+        "count_kappa_ge_4": 0
+      },
+      {
+        "n_from": 10,
+        "n_to": 99,
+        "mean_kappa": 1.25556,
+        "max_kappa": 3,
+        "count_kappa_ge_4": 0
+      },
+      {
+        "n_from": 100,
+        "n_to": 999,
+        "mean_kappa": 1.22778,
+        "max_kappa": 7,
+        "count_kappa_ge_4": 6
+      },
+      {
+        "n_from": 1000,
+        "n_to": 9999,
+        "mean_kappa": 1.21667,
+        "max_kappa": 4,
+        "count_kappa_ge_4": 9
+      },
+      {
+        "n_from": 10000,
+        "n_to": 20000,
+        "mean_kappa": 1.22418,
+        "max_kappa": 6,
+        "count_kappa_ge_4": 25
+      }
+    ],
+    "positions_from_section_3_2": [
+      {
+        "n": 100,
+        "digit_n": 9,
+        "digit_n_plus_1": 8,
+        "run_after_n": 0,
+        "kappa_measured": 1,
+        "kappa_claimed_in_section_3_2": 20,
+        "ln_squared": 21.21,
+        "censored": false
+      },
+      {
+        "n": 1000,
+        "digit_n": 9,
+        "digit_n_plus_1": 3,
+        "run_after_n": 0,
+        "kappa_measured": 1,
+        "kappa_claimed_in_section_3_2": 50,
+        "ln_squared": 47.72,
+        "censored": false
+      },
+      {
+        "n": 10000,
+        "digit_n": 8,
+        "digit_n_plus_1": 5,
+        "run_after_n": 0,
+        "kappa_measured": 1,
+        "kappa_claimed_in_section_3_2": 100,
+        "ln_squared": 84.83,
+        "censored": false
+      }
+    ],
+    "count_kappa_ge_5": 10,
+    "kappa_ge_5": [
+      {
+        "n": 761,
+        "kappa": 7,
+        "digit_n": 4
+      },
+      {
+        "n": 762,
+        "kappa": 6,
+        "digit_n": 9
+      },
+      {
+        "n": 17533,
+        "kappa": 6,
+        "digit_n": 8
+      },
+      {
+        "n": 19445,
+        "kappa": 6,
+        "digit_n": 5
+      },
+      {
+        "n": 763,
+        "kappa": 5,
+        "digit_n": 9
+      },
+      {
+        "n": 13389,
+        "kappa": 5,
+        "digit_n": 5
+      },
+      {
+        "n": 17534,
+        "kappa": 5,
+        "digit_n": 0
+      },
+      {
+        "n": 17987,
+        "kappa": 5,
+        "digit_n": 5
+      },
+      {
+        "n": 19436,
+        "kappa": 5,
+        "digit_n": 6
+      },
+      {
+        "n": 19446,
+        "kappa": 5,
+        "digit_n": 9
+      }
+    ],
+    "censored_positions": 0,
+    "independent_arithmetic_full": {
+      "1": {
+        "positions_checked": 120,
+        "predicted_positions_in_sample": 60,
+        "mpmath_errors": 1,
+        "errors_outside_prediction": 0,
+        "error_positions": [
+          78
+        ]
+      },
+      "2": {
+        "positions_checked": 120,
+        "predicted_positions_in_sample": 60,
+        "mpmath_errors": 5,
+        "errors_outside_prediction": 0,
+        "error_positions": [
+          761,
+          762,
+          763,
+          764,
+          2948
+        ]
+      },
+      "3": {
+        "positions_checked": 68,
+        "predicted_positions_in_sample": 8,
+        "mpmath_errors": 3,
+        "errors_outside_prediction": 0,
+        "error_positions": [
+          761,
+          762,
+          763
+        ]
+      },
+      "4": {
+        "positions_checked": 63,
+        "predicted_positions_in_sample": 3,
+        "mpmath_errors": 2,
+        "errors_outside_prediction": 0,
+        "error_positions": [
+          761,
+          762
+        ]
+      }
+    }
+  },
+  "other_irrationals": {
+    "sqrt2": {
+      "seconds": 0.01,
+      "mean_kappa": 1.2232,
+      "max_kappa": 6,
+      "tail": {
+        "1": {
+          "measured_P_kappa_greater": 0.1993,
+          "equidistributed_P": 0.2,
+          "count": 3986
+        },
+        "2": {
+          "measured_P_kappa_greater": 0.0207,
+          "equidistributed_P": 0.02,
+          "count": 414
+        },
+        "3": {
+          "measured_P_kappa_greater": 0.0028,
+          "equidistributed_P": 0.002,
+          "count": 56
+        },
+        "4": {
+          "measured_P_kappa_greater": 0.00035,
+          "equidistributed_P": 0.0002,
+          "count": 7
+        },
+        "5": {
+          "measured_P_kappa_greater": 5e-05,
+          "equidistributed_P": 2e-05,
+          "count": 1
+        },
+        "6": {
+          "measured_P_kappa_greater": 0.0,
+          "equidistributed_P": 2e-06,
+          "count": 0
+        },
+        "7": {
+          "measured_P_kappa_greater": 0.0,
+          "equidistributed_P": 2e-07,
+          "count": 0
+        }
+      }
+    },
+    "e": {
+      "seconds": 0.07,
+      "mean_kappa": 1.2172,
+      "max_kappa": 5,
+      "tail": {
+        "1": {
+          "measured_P_kappa_greater": 0.1962,
+          "equidistributed_P": 0.2,
+          "count": 3924
+        },
+        "2": {
+          "measured_P_kappa_greater": 0.0189,
+          "equidistributed_P": 0.02,
+          "count": 378
+        },
+        "3": {
+          "measured_P_kappa_greater": 0.002,
+          "equidistributed_P": 0.002,
+          "count": 40
+        },
+        "4": {
+          "measured_P_kappa_greater": 0.0001,
+          "equidistributed_P": 0.0002,
+          "count": 2
+        },
+        "5": {
+          "measured_P_kappa_greater": 0.0,
+          "equidistributed_P": 2e-05,
+          "count": 0
+        },
+        "6": {
+          "measured_P_kappa_greater": 0.0,
+          "equidistributed_P": 2e-06,
+          "count": 0
+        },
+        "7": {
+          "measured_P_kappa_greater": 0.0,
+          "equidistributed_P": 2e-07,
+          "count": 0
+        }
+      }
+    }
+  },
+  "seconds": 0.37
+}

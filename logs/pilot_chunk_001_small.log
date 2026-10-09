@@ -1,0 +1,82 @@
+Extended PSLQ run
+{
+  "precision": 80,
+  "n_terms": 200,
+  "a_vals": [
+    1,
+    2,
+    4
+  ],
+  "b_vals": [
+    1,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    11,
+    13,
+    14,
+    15,
+    16
+  ],
+  "pattern_types": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "max_combos": 1000,
+  "started_at": "2026-04-21T20:57:46.211638Z"
+}
+
+Loaded 5 explicit jobs from scripts/jobs/pilot_chunk_001_small.json
+------------------------------------------------------------
+  Params (1, 1): ✗ No (error: 6.79e-01)
+  Params (1, 3): ✗ No (error: 8.91e-01)
+  Params (1, 4): ✗ No (error: 9.18e-01)
+  Params (1, 5): ✗ No (error: 9.34e-01)
+  Params (1, 6): ✗ No (error: 9.45e-01)
+
+SUMMARY:
+{
+  "meta": {
+    "precision": 80,
+    "n_terms": 200,
+    "a_vals": [
+      1,
+      2,
+      4
+    ],
+    "b_vals": [
+      1,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      13,
+      14,
+      15,
+      16
+    ],
+    "pattern_types": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "max_combos": 1000,
+    "started_at": "2026-04-21T20:57:46.211638Z",
+    "combos_tested": 5,
+    "duration_s": 0.0005242824554443359,
+    "finished_at": "2026-04-21T20:57:46.212197Z"
+  },
+  "hits": [],
+  "non_hits_count": 5
+}

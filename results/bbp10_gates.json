@@ -1,0 +1,35 @@
+{
+  "generated": "2026-10-09T12:18:43+0200",
+  "prec_digits": 150,
+  "hit_digits": 40,
+  "gates": {
+    "passed": true,
+    "checks": [
+      {
+        "name": "BBP-16 identity registers as HIT",
+        "ok": true,
+        "detail": "rel err 4.198e-152"
+      },
+      {
+        "name": "perturbed BBP-16 does NOT register",
+        "ok": true,
+        "detail": "rel err 7.676e-03"
+      },
+      {
+        "name": "PSLQ recovers a planted relation",
+        "ok": true,
+        "detail": "coeffs=[-1, 7, -13, 0, 29, 0, 0, 0, 0, 0, -101] residual=0.0"
+      },
+      {
+        "name": "linearity shortcut == direct summation",
+        "ok": true,
+        "detail": "max deviation 1.325e-161"
+      },
+      {
+        "name": "shift identity S_b = 10*S_(b-10) - 10/(b-10)",
+        "ok": true,
+        "detail": "max deviation 1.230e-159"
+      }
+    ]
+  }
+}

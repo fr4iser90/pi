@@ -1,0 +1,40 @@
+====================================GATES=====================================
+  [PASS] BBP-16 identity registers as HIT  (rel err 4.198e-152)
+  [PASS] perturbed BBP-16 does NOT register  (rel err 7.676e-03)
+  [PASS] PSLQ recovers a planted relation  (coeffs=[-1, 7, -13, 0, 29, 0, 0, 0, 0, 0, -101] residual=0.0)
+  [PASS] linearity shortcut == direct summation  (max deviation 1.325e-161)
+  [PASS] shift identity S_b = 10*S_(b-10) - 10/(b-10)  (max deviation 1.230e-159)
+  -> all gates passed
+====================
+OLD TOP CANDIDATES AT TRUE PRECISION=====================
+  (4, 1, 2, 13, 4, 9, 4, 16): claimed 1.23e-05 measured 1.227e-05
+  (4, 1, 2, 13, 4, 16, 4, 9): claimed 1.23e-05 measured 1.227e-05
+  (4, 1, 4, 9, 2, 13, 4, 16): claimed 1.23e-05 measured 1.227e-05
+  (4, 1, 4, 9, 4, 16, 2, 13): claimed 1.23e-05 measured 1.227e-05
+  (4, 1, 4, 16, 2, 13, 4, 9): claimed 1.23e-05 measured 1.227e-05
+  (4, 1, 4, 16, 4, 9, 2, 13): claimed 1.23e-05 measured 1.227e-05
+  (4, 1, 1, 16, 2, 9, 4, 7): claimed 3.72e-05 measured 3.724e-05
+  (4, 1, 1, 16, 4, 7, 2, 9): claimed 3.72e-05 measured 3.724e-05
+
+==============================PSLQ SUPERSET TEST==============================
+  basis: ['S_1', 'S_3', 'S_4', 'S_5', 'S_6', 'S_7', 'S_8', 'S_9'] + pi + 1 at 150 digits, maxcoeff=1e+12
+  no integer relation with coefficient height <= 1e+12
+  2302 steps: Could not find an integer relation. Norm bound: 1206250280639
+  0.82s
+
+======================EXHAUSTIVE RERUN (true precision)=======================
+  declared jobs:            2,374,320
+  distinct coefficient vec: 349,350
+  distinct after shift red: 349,350
+  hits (rel err < 1e-40): 0
+  best: ((1, 4), (9, -4), (13, -2), (16, -4)) -> 1.227e-05
+  29.2s
+
+==========================COVERAGE OF THE PSLQ TEST===========================
+  distinct vectors examined:  349,350
+  all coefficients integral after x60: True (max denominator needed 1)
+  implied integer relation height <= 7,200 (pi coefficient 60)
+
+PSLQ null result rules out the declared space: True
+
+wrote /home/fr4iser/Documents/Git/pi/results/bbp10_search_mp.json

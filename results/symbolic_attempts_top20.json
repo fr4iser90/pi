@@ -1,0 +1,442 @@
+[
+  {
+    "index": 0,
+    "ptype": 4,
+    "params": [
+      4,
+      1,
+      2,
+      13,
+      4,
+      9,
+      4,
+      16
+    ],
+    "rel_error": 1.2269206357227234e-05,
+    "findings": {
+      "ratio_candidate": "25000306730159/25000000000000",
+      "ratio_expr": "(25000306730159/25000000000000)*pi",
+      "residual_ratio": 8.881784197001252e-15,
+      "nsimplify_pi_error": "nsimplify() got an unexpected keyword argument 'maxsteps'",
+      "nsimplify_pi_logs_error": "nsimplify() got an unexpected keyword argument 'maxsteps'"
+    }
+  },
+  {
+    "index": 1,
+    "ptype": 4,
+    "params": [
+      4,
+      1,
+      2,
+      13,
+      4,
+      16,
+      4,
+      9
+    ],
+    "rel_error": 1.2269206357227234e-05,
+    "findings": {
+      "ratio_candidate": "25000306730159/25000000000000",
+      "ratio_expr": "(25000306730159/25000000000000)*pi",
+      "residual_ratio": 8.881784197001252e-15,
+      "nsimplify_pi_error": "nsimplify() got an unexpected keyword argument 'maxsteps'",
+      "nsimplify_pi_logs_error": "nsimplify() got an unexpected keyword argument 'maxsteps'"
+    }
+  },
+  {
+    "index": 2,
+    "ptype": 4,
+    "params": [
+      4,
+      1,
+      4,
+      9,
+      2,
+      13,
+      4,
+      16
+    ],
+    "rel_error": 1.2269206357085876e-05,
+    "findings": {
+      "ratio_candidate": "25000306730159/25000000000000",
+      "ratio_expr": "(25000306730159/25000000000000)*pi",
+      "residual_ratio": 9.325873406851315e-15,
+      "nsimplify_pi_error": "nsimplify() got an unexpected keyword argument 'maxsteps'",
+      "nsimplify_pi_logs_error": "nsimplify() got an unexpected keyword argument 'maxsteps'"
+    }
+  },
+  {
+    "index": 3,
+    "ptype": 4,
+    "params": [
+      4,
+      1,
+      4,
+      9,
+      4,
+      16,
+      2,
+      13
+    ],
+    "rel_error": 1.2269206357085876e-05,
+    "findings": {
+      "ratio_candidate": "25000306730159/25000000000000",
+      "ratio_expr": "(25000306730159/25000000000000)*pi",
+      "residual_ratio": 9.325873406851315e-15,
+      "nsimplify_pi_error": "nsimplify() got an unexpected keyword argument 'maxsteps'",
+      "nsimplify_pi_logs_error": "nsimplify() got an unexpected keyword argument 'maxsteps'"
+    }
+  },
+  {
+    "index": 4,
+    "ptype": 4,
+    "params": [
+      4,
+      1,
+      4,
+      16,
+      2,
+      13,
+      4,
+      9
+    ],
+    "rel_error": 1.2269206357227234e-05,
+    "findings": {
+      "ratio_candidate": "25000306730159/25000000000000",
+      "ratio_expr": "(25000306730159/25000000000000)*pi",
+      "residual_ratio": 8.881784197001252e-15,
+      "nsimplify_pi_error": "nsimplify() got an unexpected keyword argument 'maxsteps'",
+      "nsimplify_pi_logs_error": "nsimplify() got an unexpected keyword argument 'maxsteps'"
+    }
+  },
+  {
+    "index": 5,
+    "ptype": 4,
+    "params": [
+      4,
+      1,
+      4,
+      16,
+      4,
+      9,
+      2,
+      13
+    ],
+    "rel_error": 1.2269206357085876e-05,
+    "findings": {
+      "ratio_candidate": "25000306730159/25000000000000",
+      "ratio_expr": "(25000306730159/25000000000000)*pi",
+      "residual_ratio": 9.325873406851315e-15,
+      "nsimplify_pi_error": "nsimplify() got an unexpected keyword argument 'maxsteps'",
+      "nsimplify_pi_logs_error": "nsimplify() got an unexpected keyword argument 'maxsteps'"
+    }
+  },
+  {
+    "index": 6,
+    "ptype": 4,
+    "params": [
+      4,
+      1,
+      1,
+      16,
+      2,
+      9,
+      4,
+      7
+    ],
+    "rel_error": 3.723859181325762e-05,
+    "findings": {
+      "ratio_candidate": "100003723859181/100000000000000",
+      "ratio_expr": "(100003723859181/100000000000000)*pi",
+      "residual_ratio": 1.021405182655144e-14,
+      "nsimplify_pi_error": "nsimplify() got an unexpected keyword argument 'maxsteps'",
+      "nsimplify_pi_logs_error": "nsimplify() got an unexpected keyword argument 'maxsteps'"
+    }
+  },
+  {
+    "index": 7,
+    "ptype": 4,
+    "params": [
+      4,
+      1,
+      1,
+      16,
+      4,
+      7,
+      2,
+      9
+    ],
+    "rel_error": 3.723859181325762e-05,
+    "findings": {
+      "ratio_candidate": "100003723859181/100000000000000",
+      "ratio_expr": "(100003723859181/100000000000000)*pi",
+      "residual_ratio": 1.021405182655144e-14,
+      "nsimplify_pi_error": "nsimplify() got an unexpected keyword argument 'maxsteps'",
+      "nsimplify_pi_logs_error": "nsimplify() got an unexpected keyword argument 'maxsteps'"
+    }
+  },
+  {
+    "index": 8,
+    "ptype": 4,
+    "params": [
+      4,
+      1,
+      2,
+      9,
+      1,
+      16,
+      4,
+      7
+    ],
+    "rel_error": 3.723859181325762e-05,
+    "findings": {
+      "ratio_candidate": "100003723859181/100000000000000",
+      "ratio_expr": "(100003723859181/100000000000000)*pi",
+      "residual_ratio": 1.021405182655144e-14,
+      "nsimplify_pi_error": "nsimplify() got an unexpected keyword argument 'maxsteps'",
+      "nsimplify_pi_logs_error": "nsimplify() got an unexpected keyword argument 'maxsteps'"
+    }
+  },
+  {
+    "index": 9,
+    "ptype": 4,
+    "params": [
+      4,
+      1,
+      2,
+      9,
+      4,
+      7,
+      1,
+      16
+    ],
+    "rel_error": 3.723859181325762e-05,
+    "findings": {
+      "ratio_candidate": "100003723859181/100000000000000",
+      "ratio_expr": "(100003723859181/100000000000000)*pi",
+      "residual_ratio": 1.021405182655144e-14,
+      "nsimplify_pi_error": "nsimplify() got an unexpected keyword argument 'maxsteps'",
+      "nsimplify_pi_logs_error": "nsimplify() got an unexpected keyword argument 'maxsteps'"
+    }
+  },
+  {
+    "index": 10,
+    "ptype": 4,
+    "params": [
+      4,
+      1,
+      4,
+      7,
+      1,
+      16,
+      2,
+      9
+    ],
+    "rel_error": 3.723859181325762e-05,
+    "findings": {
+      "ratio_candidate": "100003723859181/100000000000000",
+      "ratio_expr": "(100003723859181/100000000000000)*pi",
+      "residual_ratio": 1.021405182655144e-14,
+      "nsimplify_pi_error": "nsimplify() got an unexpected keyword argument 'maxsteps'",
+      "nsimplify_pi_logs_error": "nsimplify() got an unexpected keyword argument 'maxsteps'"
+    }
+  },
+  {
+    "index": 11,
+    "ptype": 4,
+    "params": [
+      4,
+      1,
+      4,
+      7,
+      2,
+      9,
+      1,
+      16
+    ],
+    "rel_error": 3.723859181325762e-05,
+    "findings": {
+      "ratio_candidate": "100003723859181/100000000000000",
+      "ratio_expr": "(100003723859181/100000000000000)*pi",
+      "residual_ratio": 1.021405182655144e-14,
+      "nsimplify_pi_error": "nsimplify() got an unexpected keyword argument 'maxsteps'",
+      "nsimplify_pi_logs_error": "nsimplify() got an unexpected keyword argument 'maxsteps'"
+    }
+  },
+  {
+    "index": 12,
+    "ptype": 4,
+    "params": [
+      4,
+      1,
+      4,
+      13,
+      4,
+      14,
+      4,
+      16
+    ],
+    "rel_error": 5.458281959070519e-05,
+    "findings": {
+      "ratio_candidate": "100005458281959/100000000000000",
+      "ratio_expr": "(100005458281959/100000000000000)*pi",
+      "residual_ratio": 2.220446049250313e-15,
+      "nsimplify_pi_error": "nsimplify() got an unexpected keyword argument 'maxsteps'",
+      "nsimplify_pi_logs_error": "nsimplify() got an unexpected keyword argument 'maxsteps'"
+    }
+  },
+  {
+    "index": 13,
+    "ptype": 4,
+    "params": [
+      4,
+      1,
+      4,
+      13,
+      4,
+      16,
+      4,
+      14
+    ],
+    "rel_error": 5.458281959070519e-05,
+    "findings": {
+      "ratio_candidate": "100005458281959/100000000000000",
+      "ratio_expr": "(100005458281959/100000000000000)*pi",
+      "residual_ratio": 2.220446049250313e-15,
+      "nsimplify_pi_error": "nsimplify() got an unexpected keyword argument 'maxsteps'",
+      "nsimplify_pi_logs_error": "nsimplify() got an unexpected keyword argument 'maxsteps'"
+    }
+  },
+  {
+    "index": 14,
+    "ptype": 4,
+    "params": [
+      4,
+      1,
+      4,
+      14,
+      4,
+      13,
+      4,
+      16
+    ],
+    "rel_error": 5.458281959070519e-05,
+    "findings": {
+      "ratio_candidate": "100005458281959/100000000000000",
+      "ratio_expr": "(100005458281959/100000000000000)*pi",
+      "residual_ratio": 2.220446049250313e-15,
+      "nsimplify_pi_error": "nsimplify() got an unexpected keyword argument 'maxsteps'",
+      "nsimplify_pi_logs_error": "nsimplify() got an unexpected keyword argument 'maxsteps'"
+    }
+  },
+  {
+    "index": 15,
+    "ptype": 4,
+    "params": [
+      4,
+      1,
+      4,
+      14,
+      4,
+      16,
+      4,
+      13
+    ],
+    "rel_error": 5.458281959070519e-05,
+    "findings": {
+      "ratio_candidate": "100005458281959/100000000000000",
+      "ratio_expr": "(100005458281959/100000000000000)*pi",
+      "residual_ratio": 2.220446049250313e-15,
+      "nsimplify_pi_error": "nsimplify() got an unexpected keyword argument 'maxsteps'",
+      "nsimplify_pi_logs_error": "nsimplify() got an unexpected keyword argument 'maxsteps'"
+    }
+  },
+  {
+    "index": 16,
+    "ptype": 4,
+    "params": [
+      4,
+      1,
+      4,
+      16,
+      4,
+      13,
+      4,
+      14
+    ],
+    "rel_error": 5.458281959070519e-05,
+    "findings": {
+      "ratio_candidate": "100005458281959/100000000000000",
+      "ratio_expr": "(100005458281959/100000000000000)*pi",
+      "residual_ratio": 2.220446049250313e-15,
+      "nsimplify_pi_error": "nsimplify() got an unexpected keyword argument 'maxsteps'",
+      "nsimplify_pi_logs_error": "nsimplify() got an unexpected keyword argument 'maxsteps'"
+    }
+  },
+  {
+    "index": 17,
+    "ptype": 4,
+    "params": [
+      4,
+      1,
+      4,
+      16,
+      4,
+      14,
+      4,
+      13
+    ],
+    "rel_error": 5.458281959070519e-05,
+    "findings": {
+      "ratio_candidate": "100005458281959/100000000000000",
+      "ratio_expr": "(100005458281959/100000000000000)*pi",
+      "residual_ratio": 2.220446049250313e-15,
+      "nsimplify_pi_error": "nsimplify() got an unexpected keyword argument 'maxsteps'",
+      "nsimplify_pi_logs_error": "nsimplify() got an unexpected keyword argument 'maxsteps'"
+    }
+  },
+  {
+    "index": 18,
+    "ptype": 4,
+    "params": [
+      4,
+      1,
+      2,
+      6,
+      4,
+      15,
+      4,
+      16
+    ],
+    "rel_error": 0.00010959973048403119,
+    "findings": {
+      "ratio_candidate": "249972600067379/250000000000000",
+      "ratio_expr": "(249972600067379/250000000000000)*pi",
+      "residual_ratio": 0.0,
+      "nsimplify_pi_error": "nsimplify() got an unexpected keyword argument 'maxsteps'",
+      "nsimplify_pi_logs_error": "nsimplify() got an unexpected keyword argument 'maxsteps'"
+    }
+  },
+  {
+    "index": 19,
+    "ptype": 4,
+    "params": [
+      4,
+      1,
+      2,
+      6,
+      4,
+      16,
+      4,
+      15
+    ],
+    "rel_error": 0.00010959973048403119,
+    "findings": {
+      "ratio_candidate": "249972600067379/250000000000000",
+      "ratio_expr": "(249972600067379/250000000000000)*pi",
+      "residual_ratio": 0.0,
+      "nsimplify_pi_error": "nsimplify() got an unexpected keyword argument 'maxsteps'",
+      "nsimplify_pi_logs_error": "nsimplify() got an unexpected keyword argument 'maxsteps'"
+    }
+  }
+]

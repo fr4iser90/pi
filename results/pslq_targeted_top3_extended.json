@@ -1,0 +1,119 @@
+[
+  {
+    "index": 0,
+    "ptype": 4,
+    "params": [
+      4,
+      1,
+      2,
+      13,
+      4,
+      9,
+      4,
+      16
+    ],
+    "rel_error": 1.2269206357227234e-05,
+    "basis": [
+      "pi",
+      "pi2",
+      "log2",
+      "log3",
+      "zeta3",
+      "zeta5",
+      "EulerGamma",
+      "sqrt2",
+      "1"
+    ],
+    "pslq_coeffs": [
+      284,
+      0,
+      -123,
+      98,
+      242,
+      106,
+      47,
+      0,
+      -85,
+      -68
+    ],
+    "pslq_residual": 0.0
+  },
+  {
+    "index": 1,
+    "ptype": 4,
+    "params": [
+      4,
+      1,
+      2,
+      13,
+      4,
+      16,
+      4,
+      9
+    ],
+    "rel_error": 1.2269206357227234e-05,
+    "basis": [
+      "pi",
+      "pi2",
+      "log2",
+      "log3",
+      "zeta3",
+      "zeta5",
+      "EulerGamma",
+      "sqrt2",
+      "1"
+    ],
+    "pslq_coeffs": [
+      284,
+      0,
+      -123,
+      98,
+      242,
+      106,
+      47,
+      0,
+      -85,
+      -68
+    ],
+    "pslq_residual": 0.0
+  },
+  {
+    "index": 2,
+    "ptype": 4,
+    "params": [
+      4,
+      1,
+      4,
+      9,
+      2,
+      13,
+      4,
+      16
+    ],
+    "rel_error": 1.2269206357085876e-05,
+    "basis": [
+      "pi",
+      "pi2",
+      "log2",
+      "log3",
+      "zeta3",
+      "zeta5",
+      "EulerGamma",
+      "sqrt2",
+      "1"
+    ],
+    "pslq_coeffs": [
+      -2,
+      0,
+      -58,
+      84,
+      211,
+      16,
+      16,
+      0,
+      89,
+      127
+    ],
+    "pslq_residual": 0.0
+  }
+]

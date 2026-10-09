@@ -1,0 +1,112 @@
+[
+  {
+    "index": 0,
+    "ptype": 4,
+    "params": [
+      4,
+      1,
+      2,
+      13,
+      4,
+      9,
+      4,
+      16
+    ],
+    "rel_error": 1.2269206357227234e-05,
+    "findings": {
+      "ratio_candidate": "25000306730159/25000000000000",
+      "ratio_expr": "(25000306730159/25000000000000)*pi",
+      "residual_ratio": 8.881784197001252e-15,
+      "nsimplify_basis": "62832623968767/20000000000000",
+      "residual_nsimplify_basis": 4.440892098500626e-16
+    }
+  },
+  {
+    "index": 1,
+    "ptype": 4,
+    "params": [
+      4,
+      1,
+      2,
+      13,
+      4,
+      16,
+      4,
+      9
+    ],
+    "rel_error": 1.2269206357227234e-05,
+    "findings": {
+      "ratio_candidate": "25000306730159/25000000000000",
+      "ratio_expr": "(25000306730159/25000000000000)*pi",
+      "residual_ratio": 8.881784197001252e-15,
+      "nsimplify_basis": "62832623968767/20000000000000",
+      "residual_nsimplify_basis": 4.440892098500626e-16
+    }
+  },
+  {
+    "index": 2,
+    "ptype": 4,
+    "params": [
+      4,
+      1,
+      4,
+      9,
+      2,
+      13,
+      4,
+      16
+    ],
+    "rel_error": 1.2269206357085876e-05,
+    "findings": {
+      "ratio_candidate": "25000306730159/25000000000000",
+      "ratio_expr": "(25000306730159/25000000000000)*pi",
+      "residual_ratio": 9.325873406851315e-15,
+      "nsimplify_basis": "62832623968767/20000000000000",
+      "residual_nsimplify_basis": 0.0
+    }
+  },
+  {
+    "index": 3,
+    "ptype": 4,
+    "params": [
+      4,
+      1,
+      4,
+      9,
+      4,
+      16,
+      2,
+      13
+    ],
+    "rel_error": 1.2269206357085876e-05,
+    "findings": {
+      "ratio_candidate": "25000306730159/25000000000000",
+      "ratio_expr": "(25000306730159/25000000000000)*pi",
+      "residual_ratio": 9.325873406851315e-15,
+      "nsimplify_basis": "62832623968767/20000000000000",
+      "residual_nsimplify_basis": 0.0
+    }
+  },
+  {
+    "index": 4,
+    "ptype": 4,
+    "params": [
+      4,
+      1,
+      4,
+      16,
+      2,
+      13,
+      4,
+      9
+    ],
+    "rel_error": 1.2269206357227234e-05,
+    "findings": {
+      "ratio_candidate": "25000306730159/25000000000000",
+      "ratio_expr": "(25000306730159/25000000000000)*pi",
+      "residual_ratio": 8.881784197001252e-15,
+      "nsimplify_basis": "62832623968767/20000000000000",
+      "residual_nsimplify_basis": 4.440892098500626e-16
+    }
+  }
+]

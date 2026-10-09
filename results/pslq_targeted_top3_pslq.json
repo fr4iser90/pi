@@ -1,0 +1,53 @@
+[
+  {
+    "index": 0,
+    "ptype": 4,
+    "params": [
+      4,
+      1,
+      2,
+      13,
+      4,
+      9,
+      4,
+      16
+    ],
+    "rel_error": 1.2269206357227234e-05,
+    "pslq_coeffs": null,
+    "pslq_error": "no relation"
+  },
+  {
+    "index": 1,
+    "ptype": 4,
+    "params": [
+      4,
+      1,
+      2,
+      13,
+      4,
+      16,
+      4,
+      9
+    ],
+    "rel_error": 1.2269206357227234e-05,
+    "pslq_coeffs": null,
+    "pslq_error": "no relation"
+  },
+  {
+    "index": 2,
+    "ptype": 4,
+    "params": [
+      4,
+      1,
+      4,
+      9,
+      2,
+      13,
+      4,
+      16
+    ],
+    "rel_error": 1.2269206357085876e-05,
+    "pslq_coeffs": null,
+    "pslq_error": "no relation"
+  }
+]
