@@ -271,6 +271,15 @@ residuals ~10^{-800}. The Chudnovsky series is therefore not an isolated
 miracle: it is the top rung of a cube-ladder family, one Ramanujan-type
 identity per Heegner number.
 
+**The d=2 null is robust; the series are ₃F₂.** Retesting c=20 at height 10^18
+and with alternative squarefree helpers (dd = 2, 10) still exhausts the
+coefficient bound with no relation — the null is not a coverage gap.
+Structurally the moment series is a generalized hypergeometric: the summand
+ratio is a_{k+1}/a_k = 1728·(k+1/6)(k+1/2)(k+5/6)/(k+1)³ (1728 = 6⁶/27), so
+S₀(c) = ₃F₂(1/6, 1/2, 5/6; 1, 1; −1728/c³) and S₁ = −(c/3)·dS₀/dc. Each
+identity is therefore a CM-point evaluation of one ₃F₂ and its derivative —
+the natural home for the §A.3 certification (WZ / modular identification).
+
 Honest status of these hits: numerically verified identities, not yet proofs.
 Per §A.3 each needs symbolic certification (WZ pair or modular
 identification) before it counts as a theorem, plus a literature check to see
