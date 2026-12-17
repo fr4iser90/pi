@@ -30,19 +30,25 @@ Soundness protocol, all measured:
 
   gate 1  a relation planted over the FULL 33-element basis must be
           recovered and survive recomputation at prec + 150;
-  gate 2  a near-miss target OUTSIDE the integer span (one coefficient
-          shifted by 1/7) must yield nothing that survives recomputation;
-  gate 3  the verifier itself: genuine plant -> pass, near-miss -> fail.
-          (An integer perturbation would test nothing: it stays in the
-          integer span by construction, so PSLQ finds it trivially —
-          measured 2026-12-17.)
-  gate 4  series convergence: each family must reach the target precision
+  gate 2  the verifier must REJECT the measured lattice-artifact species
+          (negative control; ground truth measured: the artifact's residual
+          is flat from dps 525 to 1200, so it is not a relation). Target-
+          based perturbations are useless as negative controls: rational
+          ones stay in the Q-span and are found exactly (measured), integer
+          ones stay in the integer span;
+  gate 3  series convergence: each family must reach the target precision
           (value stable when the cutoff is tightened by 50 digits);
-  gate 5  termination discipline is wired into every scan run (no silent
-          maxsteps stops);
-  gate 6  consistency with Section 3.1: the 10-element configuration at prec
-          300 / height 1e15 must reproduce the published run exactly
+  gate 4  termination discipline is wired into every scan run (the "Norm
+          bound" line prints on EVERY failure path; only a parsed
+          N >= maxcoeff counts as exhaustion);
+  gate 5  consistency with Section 3.1: the 10-element configuration at
+          prec 300 / height 1e15 must reproduce the published run exactly
           (2792 steps, Norm bound 1006068502271492).
+
+The gate suite runs at every precision the scan uses: the full suite at the
+lowest tier precision (prec 300, where the artifact species were measured),
+and rates + planted recovery at every higher tier precision — a tier's null
+claim needs detection certified at that tier's own precision (T5: prec 500).
 
 Every relation reported by any scan is re-verified by rebuilding the whole
 basis at prec + 150 and recomputing the relation; only a recomputation
@@ -194,43 +200,38 @@ def planted_coefficients(n, seed=42):
 
 
 def gate_planted(prec, maxcoeff):
-    """Gates 1-3: plant over the full basis, recover it, verify it; then
-    require a near-miss target OUTSIDE the integer span to yield nothing
-    that verifies.
-
-    The near-miss must be a non-integer perturbation (target + x_j/7): an
-    integer perturbation stays in the integer span of the basis by
-    construction, so PSLQ "finds" the exact relation (1, -coeffs_perturbed)
-    against it trivially — measured 2026-12-17: both tight tolerances
-    reported 'perturbed plant verified?!' for the integer variant. That
-    variant tested nothing.
+    """Gate 1 (positive): plant a relation over the full 33-element basis,
+    recover it, and verify it at prec+150.
 
     At dim 34 / prec 300 the lattice noise floor (~2e-306, measured) can
     race the plant, so recovery is attempted at a ladder of tolerances and
-    the operating point that worked is recorded in the details.
-    """
-    from fractions import Fraction
+    the operating point that worked is recorded in the details. Measured
+    recovery at step ~5k with error 7e-327 — far before the noise wall at
+    ~19k steps.
 
+    A target-based NEGATIVE control is deliberately not used here: any
+    rational perturbation of small denominator stays in the Q-span of the
+    basis and is found exactly (measured 2026-12-17: target + x_j/7 yields
+    the exact integer relation (7, -7*coeffs2); an integer perturbation is
+    trivially in the span). The negative control lives in
+    gate_artifact_rejection instead, where ground truth is measured rather
+    than conjectured.
+    """
     els = build_basis(prec)
     coeffs = planted_coefficients(len(ALL_KEYS))
     target = sum(mpf(c) * els[k] for c, k in zip(coeffs, ALL_KEYS))
     basis = [target] + [els[k] for k in ALL_KEYS]
 
-    # Near-miss: one coefficient shifted by 1/7 — outside the integer span.
-    coeffs2 = list(coeffs)
-    j = len(coeffs2) // 2
-    coeffs2[j] = coeffs2[j] + Fraction(1, 7)
-    target2 = sum((_to_mpf(c) * els[k] for c, k in zip(coeffs2, ALL_KEYS)),
-                  mpf(0))
-    basis_bad = [target2] + [els[k] for k in ALL_KEYS]
-
     attempts = []
     # Reference relation over [target, x_1..x_33]: 1*target - sum coeffs*x = 0
     w = [1] + [-c for c in coeffs]
-    for tol_exp in (305, 310):
+    # Tolerance ladder tied to the operating precision: prec+5 matches the
+    # scan tiers, prec+10 is the fallback. (At prec 300 the measured noise
+    # floor ~2e-306 sits just above 1e-305, so the plant is recovered at
+    # step ~5k, far before the wall at ~19k.)
+    for tol_exp in (prec + 5, prec + 10):
         kwargs = {'maxcoeff': int(maxcoeff), 'maxsteps': 30_000,
-                  'verbose': True}
-        kwargs['tol'] = mpf(10) ** (-tol_exp)
+                  'verbose': True, 'tol': mpf(10) ** (-tol_exp)}
         tol_label = '1e-%d' % tol_exp
         logbuf = io.StringIO()
         with contextlib.redirect_stdout(logbuf):
@@ -248,26 +249,38 @@ def gate_planted(prec, maxcoeff):
                             % (tol_label, prop, verified, rel))
             continue
 
-        logbuf2 = io.StringIO()
-        with contextlib.redirect_stdout(logbuf2):
-            found_bad = mp.pslq(basis_bad, **kwargs)
-        nearmiss_ok = True
-        if found_bad is not None and int(found_bad[0]) != 0:
-            v2 = [int(c) for c in found_bad]
-            verified2, _, rel2, _ = verify_planted(coeffs2, v2, prec)
-            nearmiss_ok = not verified2
-        if not nearmiss_ok:
-            attempts.append('tol=%s: near-miss target verified?!' % tol_label)
-            continue
-
         details = ('operating tol=%s recovered prop=%s verified=%s '
-                   'resid=%s rel=%s (recomputed at %s); near-miss target '
-                   '(x_j/7 perturbation) yielded nothing verified; earlier '
-                   'attempts: %s'
+                   'resid=%s rel=%s (recomputed at %s); earlier attempts: %s'
                    % (tol_label, prop, verified, resid, rel, vprec, attempts))
         return True, details
 
     return False, 'no tolerance recovered the plant; attempts: %s' % attempts
+
+
+def gate_artifact_rejection(prec, maxcoeff):
+    """Gate 2 (negative control): the verifier must REJECT the measured
+    lattice-artifact species.
+
+    PSLQ over the pure 33-dim basis at DEFAULT tolerance stops on a lattice
+    artifact (measured: dim 32 at step ~14.6k, error ~4e-245; the same
+    species at higher precisions has flat residuals from dps 525 to 1200 —
+    trend test 2026-12-17 — i.e. it is provably not a relation). If PSLQ
+    returns anything here, verification must fail.
+    """
+    els = build_basis(prec)
+    basis = [els[k] for k in ALL_KEYS]
+    logbuf = io.StringIO()
+    with contextlib.redirect_stdout(logbuf):
+        found = mp.pslq(basis, maxcoeff=int(maxcoeff), maxsteps=40_000,
+                        verbose=True)
+    if found is None:
+        return False, ('no artifact returned at default tol; the negative '
+                       'control is inert — investigate before trusting it')
+    verified, resid, rel, vprec = verify_relation(
+        ALL_KEYS, [int(c) for c in found], prec)
+    ok = not verified
+    return ok, ('artifact rel=%s verified=%s (recomputed at %s); '
+                'verifier rejected it' % (rel, verified, vprec))
 
 
 def gate_rates(prec):
@@ -303,15 +316,20 @@ def gate_reproduce_sec31():
     return ok, f'{len(lines)} steps: {term[:70]}'
 
 
-def run_gates(prec, maxcoeff):
+def run_gates(prec, maxcoeff, with_sec31=True, with_artifact=True):
     checks = []
     ok, detail = gate_rates(prec)
     checks.append(('series families reach target precision', ok, detail))
-    ok, detail = gate_reproduce_sec31()
-    checks.append(('Section 3.1 run reproduced exactly', ok, detail))
+    if with_sec31:
+        ok, detail = gate_reproduce_sec31()
+        checks.append(('Section 3.1 run reproduced exactly', ok, detail))
     ok, detail = gate_planted(prec, maxcoeff)
-    checks.append(('planted full-basis relation recovered AND perturbed '
-                   'plant rejected', ok, detail))
+    checks.append(('planted full-basis relation recovered AND verified',
+                   ok, detail))
+    if with_artifact:
+        ok, detail = gate_artifact_rejection(prec, maxcoeff)
+        checks.append(('verifier rejects the measured artifact species '
+                       '(negative control)', ok, detail))
 
     print('GATES'.center(78, '='))
     for name, ok, detail in checks:
@@ -381,13 +399,30 @@ def run_tier(name, keys, prec, maxcoeff, tol_exp=None, maxsteps=200_000):
     return rec
 
 
-# Tiers are declared from measured frontiers (probe 2), never aspirationally.
-# Each entry: (name, keys, prec, maxcoeff, tol_exp or None).
+# Tiers are declared from measured frontiers (probe ladder, 2026-12-17),
+# never aspirationally. Each entry: (name, keys, prec, maxcoeff, tol_exp).
+# At prec 300 the wall is measured: above the declared heights at dim >= 29,
+# PSLQ stops on forced lattice artifacts (height ~1e13, all 33 slots,
+# residual flat under recomputation dps 525->1200). The precision ladder
+# walks through them: the artifact species resurfaces at prec 350/400/450
+# with residual ~10^-(prec-2) (measured 3.277e-348 / 1.757e-398 /
+# 3.247e-447, all flat under recomputation — artifacts, not relations), but
+# prec 500 / tol 1e-505 exhausts the 1e15 bound (final scan: N ~= 1.008e15,
+# 36564 steps, 751 s; probe: N ~= 1.053e15 / 36400 steps — both exhaust).
+# T5 is the headline — full height over the full 33-element
+# basis — and it subsumes T1-T4's exclusion at height 1e15: a relation over
+# a subset basis is a full-basis relation with zero coefficients on the
+# unused elements.
 def declared_tiers():
     return [
-        ('weight1-superset-3.1', S_KEYS + ['pi', 'one'], 300, 10 ** 15,
-         None),
-        ('expanded-33', ALL_KEYS, 300, 10 ** 6, 305),
+        ('T1-weight1-superset-of-3.1', S_KEYS + ['pi', 'one'],
+         300, 10 ** 15, 305),
+        ('T2-weight1-plus-double-poles', S_KEYS + T_KEYS + ['pi', 'one'],
+         300, 10 ** 15, 305),
+        ('T3-plus-base100-poles', S_KEYS + T_KEYS + V_KEYS + ['pi', 'one'],
+         300, 10 ** 9, 305),
+        ('T4-full-33-with-polylogs', ALL_KEYS, 300, 10 ** 9, 305),
+        ('T5-full-33-prec500-full-height', ALL_KEYS, 500, 10 ** 15, 505),
     ]
 
 
@@ -404,10 +439,14 @@ def main():
         'bbp10_expanded_gates.json' if args.selftest
         else 'bbp10_expanded_search.json')
 
-    # The gates certify the strongest configuration any tier will run at;
-    # they must never run at a different precision than the scan.
+    # Gates certify the mechanism at every precision the scan uses: the
+    # full suite (incl. the Section 3.1 reproduction and the artifact
+    # negative control, both measured at prec 300) at the lowest tier
+    # precision, and rates + planted recovery at each higher one — a
+    # tier's null claim needs detection certified at its own precision
+    # (T5 runs at prec 500).
     tiers = declared_tiers()
-    gate_prec = max(t[2] for t in tiers)
+    tier_preps = sorted({t[2] for t in tiers})
     gate_maxcoeff = max(t[3] for t in tiers)
 
     report = {'generated': time.strftime('%Y-%m-%dT%H:%M:%S%z'),
@@ -422,8 +461,12 @@ def main():
                   'poles outside {10k+b} and {100k+b}',
                   'general Lerch values Phi(10^-1, m, a)']}
 
-    report['gates'] = run_gates(gate_prec, gate_maxcoeff)
-    if not report['gates']['passed']:
+    report['gates'] = {}
+    for i, gprec in enumerate(tier_preps):
+        report['gates']['prec%d' % gprec] = run_gates(
+            gprec, gate_maxcoeff,
+            with_sec31=(i == 0), with_artifact=(i == 0))
+    if not all(g['passed'] for g in report['gates'].values()):
         report['aborted'] = 'gate failure'
         with open(out_path, 'w') as fh:
             json.dump(report, fh, indent=2)

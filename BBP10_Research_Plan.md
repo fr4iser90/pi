@@ -90,37 +90,57 @@ tier's basis elements finds no integer relation of coefficient height
 ≤ maxcoeff, and the run terminated on the coefficient bound (parsed
 "Norm bound: N" with N ≥ maxcoeff — the line prints on *every* failure
 path, so the parsed value is the only sound exhaustion criterion). The
-tiers and their measured soundness frontier at prec 300 (tol = 1e-305):
+tiers, each at its measured operating point (tol = 10^-(prec+5)):
 
-| tier | basis | height | outcome |
-|---|---|---|---|
-| T1 | 11 elements {S_1..S_9, π, 1} | 10^15 | exhausted, N ≈ 1.08e15 — strict superset of §3.1 (adds b = 2) |
-| T2 | 20 elements (+T_b double poles) | 10^15 | exhausted, N ≈ 1.03e15 |
-| T3 | 29 elements (+V_b base-100) | 10^9 | exhausted, N = 1.109e9 |
-| T4 | 33 elements (+L0..L3 polylogs) | 10^9 | exhausted, N = 1.068e9 |
+| tier | basis | prec | height | outcome |
+|---|---|---|---|---|
+| T1 | 11 elements {S_1..S_9, π, 1} | 300 | 10^15 | exhausted, N ≈ 1.082e15 — strict superset of §3.1 (adds b = 2) |
+| T2 | 20 elements (+T_b double poles) | 300 | 10^15 | exhausted, N ≈ 1.030e15 |
+| T3 | 29 elements (+V_b base-100) | 300 | 10^9 | exhausted, N ≈ 1.109e9 |
+| T4 | 33 elements (+L0..L3 polylogs) | 300 | 10^9 | exhausted, N ≈ 1.057e9 |
+| T5 | 33 elements (full basis) | 500 | 10^15 | exhausted, N ≈ 1.008e15 — **full height over the full basis** |
 
-**The wall, characterized.** Above height 10^9 at dim ≥ 29 (and above 10^12
-at dim 20→29 boundary cases), PSLQ does not exhaust: it stops on *forced
-lattice artifacts* — all-slot vectors of height ~10^13 that "hold" to
-prec−1.6 digits. They are flat under recomputation (residual unchanged
-from dps 525 to dps 1200: 3.277e-348 / 1.757e-398 — genuine identities
-would converge to ~1e-800), and raising precision does not remove them:
-the prec-350 and prec-400 ladders each produced the same species at the
-corresponding level. The counting is what forces them: dimension × height
-digits approaching the working precision. The band (10^9, 10^15] over the
-full 33-element basis therefore remains open at prec 300 — documented,
-not hidden.
+T5 is the headline and logically subsumes T1–T4's exclusion at height
+10^15: a relation over a subset basis is a full-basis relation with zero
+coefficients on the unused elements. T1–T4 remain as independent
+confirmations at prec 300 and as the measured frontier map. Final scan
+(2026-12-17, `results/bbp10_expanded_search.json`): all five tiers
+exhausted the bound, zero verified hits. T5's margin is thin (+0.8%) but
+sound — the published §3.1 run likewise exhausted at +0.6%.
+
+**The wall, characterized — and the ladder through it.** At prec 300, above
+height 10^9 at dim ≥ 29 (and above 10^12 at the dim 20→29 boundary cases),
+PSLQ does not exhaust: it stops on *forced lattice artifacts* — all-slot
+vectors of height ~10^13 that "hold" to prec−1.6 digits. They are flat
+under recomputation (residual unchanged from dps 525 to dps 1200 — genuine
+identities would converge to ~1e-800), i.e. provably not relations. The
+counting is what forces them: dimension × height digits approaching the
+working precision. The precision ladder (350/400/450/500 at maxcoeff
+10^15) walks through them: at prec 350/400/450 the same artifact species
+resurfaces with residual ~10^-(prec−2) (measured 3.277e-348 / 1.757e-398 /
+3.247e-447, all flat under recomputation), but **prec 500 exhausts the
+bound**: no relation, Norm bound N ≈ 1.008e15 ≥ 10^15 (36564 steps, 751 s;
+the probe run terminated at N ≈ 1.053e15 / 36400 steps — both exhaust).
+Why prec 500 walks past the wall while 350–450 do not is not characterized
+— the T5 claim rests on the measured exhaustion (parsed N ≥ maxcoeff), not
+on a mechanism.
 
 **Soundness protocol** (all measured, none assumed):
 
 - planted-relation gate over the full basis: recovered and verified at
-  prec + 150 (operating tol recorded; measured recovery at step ~5k,
-  error 7e-327 — far before the noise wall at ~19k steps);
-- near-miss gate: target + x_j/7 (outside the integer span) must yield
-  nothing that verifies. An *integer* perturbation tests nothing — it
-  stays in the span by construction, so PSLQ finds it trivially
-  (measured: both tight tolerances "verified" the integer-perturbed
-  plant before this was understood);
+  prec + 150 (operating tol recorded; latest prec-300 selftest: recovered
+  at tol 1e-305, rel 3.43e-476 recomputed at prec 450 — well before the
+  noise wall at ~19k steps);
+- negative control (replaces the abandoned target-based near-miss): the
+  verifier must REJECT the measured lattice-artifact species — ground
+  truth measured (flat residual, dps 525→1200), not conjectured.
+  Target-based perturbations are useless as negative controls: rational
+  ones stay in the Q-span and are found exactly (measured: target + x_j/7
+  yields the exact integer relation (7, −7·coeffs)), integer ones
+  trivially stay in the integer span;
+- gates run at every tier precision: the full suite at prec 300 (the
+  measured artifact regime), rates + planted recovery at prec 500 — a
+  tier's null claim needs detection certified at its own operating point;
 - every relation reported by any scan re-verified by rebuilding the whole
   basis at prec + 150 and recomputing the full relation vector
   (including the target component — verifying only the basis part misses
@@ -189,6 +209,35 @@ does not replace it.
    Heegner numbers is itself a publishable extension of §3.1's
    null-result philosophy.
 
+**Status (2026-12-17): steps 1–2 done.** `scripts/trackb_cm_table.py` →
+`results/trackb_cm_table.json` computes τ_d and j(τ_d) at 250 digits via
+j = E_4³/Δ (Δ = q·∏(1−q^n)^24, E_4 = 1+240·∑σ_3(n)q^n), with five gates,
+all passing: class number = 1 (reduced-form count), self-test j(i) = 1728,
+integrality of every j(τ_d) (fractional part < 1e-230), convergence under a
++25-term cutoff, and exact match on the seven classically tabulated values.
+The two not asserted from memory come out clean: j(τ_{−43}) = −884736000
+and j(τ_{−67}) = −147197952000. Full table:
+
+| d | disc | reduced form | j(τ_d) | cube |
+|---|---|---|---|---|
+| 1 | −4 | (1,0,1) | 1728 | 12³ |
+| 2 | −8 | (1,0,2) | 8000 | 20³ |
+| 3 | −3 | (1,1,1) | 0 | — |
+| 7 | −7 | (1,1,2) | −3375 | (−15)³ |
+| 11 | −11 | (1,1,3) | −32768 | (−32)³ |
+| 19 | −19 | (1,1,5) | −884736 | (−96)³ |
+| 43 | −43 | (1,1,11) | −884736000 | (−960)³ |
+| 67 | −67 | (1,1,17) | −147197952000 | (−5280)³ |
+| 163 | −163 | (1,1,41) | −262537412640768000 | (−640320)³ |
+
+Measured fact (not folklore): every non-zero singular modulus here is a
+perfect cube — 12³ and 20³ positive, the remaining six negative — the same
+shape as the Chudnovsky constant 640320³ = −j(τ_{−163}). The CM data is
+therefore a ladder of cube-roots 12, 20, 32, 96, 960, 5280, 640320; that is
+the structural hook Track B pulls on. Weber/eta quotients and E_2/E_6 at τ_d
+(the rest of step 2) are the follow-up; the singular moduli themselves are
+the constants any base-10 construction would have to consume.
+
 Honest expectation: no known construction maps CM data to a base-10 BBP
 formula. Track B searches for whether one exists; the §3.3/§4 meta-theorem is
 the prior against.
@@ -221,12 +270,17 @@ the prior against.
 
 1. [done 2026-12-17] Frontier probe: dimension hits verified as flat
    artifacts; maxcoeff/precision/tolerance trade-off mapped (table above).
-2. [in progress] `scripts/bbp10_expanded_mp.py`: gates fixed and being
-   re-validated; final tiered scan to run; result into
-   `results/bbp10_expanded_search.json` with the coverage statement.
+2. [done 2026-12-17] `scripts/bbp10_expanded_mp.py`: final scan complete —
+   gates pass at prec 300 (full suite, incl. exact §3.1 reproduction and
+   artifact rejection) and prec 500 (rates + planted recovery, residual
+   0.0 recomputed at prec 650); all five tiers exhausted the coefficient
+   bound, zero verified hits. Record: `results/bbp10_expanded_search.json`.
 3. Draft the results as a new appendix (paper files untouched until the
    owner decides).
 4. Evaluate the WZ toolchain (Maple license vs freud vs custom
    rational-summand WZ).
-5. Track B.1 sprint: CM table for the nine Heegner numbers; first PSLQ
-   battery against the shape Σ R(k)·10^{−k} = a + b·π.
+5. [CM table done 2026-12-17] Track B.1 sprint, part 1: CM table for the
+   nine Heegner numbers — `scripts/trackb_cm_table.py`, all five gates pass,
+   `results/trackb_cm_table.json`. Part 2 (next): candidate generation —
+   first PSLQ battery against the shape Σ R(k)·10^{−k} = a + b·π with R(k)
+   built from the singular-modulus cube ladder.

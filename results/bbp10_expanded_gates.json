@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-17T13:03:37+0100",
+  "generated": "2026-12-17T13:43:54+0100",
   "basis": {
     "S_b": "sum 10^-k/(10k+b), b=1..9",
     "T_b": "sum 10^-k/(10k+b)^2, b=1..9",
@@ -19,7 +19,7 @@
     "general Lerch values Phi(10^-1, m, a)"
   ],
   "gates": {
-    "passed": false,
+    "passed": true,
     "checks": [
       {
         "name": "series families reach target precision",
@@ -32,11 +32,15 @@
         "detail": "2792 steps: Could not find an integer relation. Norm bound: 1006068502271492"
       },
       {
-        "name": "planted full-basis relation recovered AND perturbed plant rejected",
-        "ok": false,
-        "detail": "no tolerance recovered the plant; attempts: ['tol=1e-305: perturbed plant verified?!', 'tol=1e-310: perturbed plant verified?!', 'tol=default: prop=False verified=False rel=7.61e-313']"
+        "name": "planted full-basis relation recovered AND verified",
+        "ok": true,
+        "detail": "operating tol=1e-305 recovered prop=True verified=True resid=4.53e-474 rel=3.43e-476 (recomputed at 450); earlier attempts: []"
+      },
+      {
+        "name": "verifier rejects the measured artifact species (negative control)",
+        "ok": true,
+        "detail": "artifact rel=1.74e-254 verified=False (recomputed at 450); verifier rejected it"
       }
     ]
-  },
-  "aborted": "gate failure"
+  }
 }

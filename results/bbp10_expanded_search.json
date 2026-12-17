@@ -1,0 +1,143 @@
+{
+  "generated": "2026-12-17T13:55:52+0100",
+  "basis": {
+    "S_b": "sum 10^-k/(10k+b), b=1..9",
+    "T_b": "sum 10^-k/(10k+b)^2, b=1..9",
+    "V_b": "sum 100^-k/(100k+b), b=1..9",
+    "L0": "ln(100/99)",
+    "L1": "ln(10/9)",
+    "L2": "Li_2(1/10)",
+    "L3": "Li_3(1/10)",
+    "plus": [
+      "pi",
+      "1"
+    ]
+  },
+  "residual_gaps": [
+    "pole multiplicity >= 3",
+    "poles outside {10k+b} and {100k+b}",
+    "general Lerch values Phi(10^-1, m, a)"
+  ],
+  "gates": {
+    "prec300": {
+      "passed": true,
+      "checks": [
+        {
+          "name": "series families reach target precision",
+          "ok": true,
+          "detail": "max deviation 3.080e-311"
+        },
+        {
+          "name": "Section 3.1 run reproduced exactly",
+          "ok": true,
+          "detail": "2792 steps: Could not find an integer relation. Norm bound: 1006068502271492"
+        },
+        {
+          "name": "planted full-basis relation recovered AND verified",
+          "ok": true,
+          "detail": "operating tol=1e-305 recovered prop=True verified=True resid=4.53e-474 rel=3.43e-476 (recomputed at 450); earlier attempts: []"
+        },
+        {
+          "name": "verifier rejects the measured artifact species (negative control)",
+          "ok": true,
+          "detail": "artifact rel=1.74e-254 verified=False (recomputed at 450); verifier rejected it"
+        }
+      ]
+    },
+    "prec500": {
+      "passed": true,
+      "checks": [
+        {
+          "name": "series families reach target precision",
+          "ok": true,
+          "detail": "max deviation 1.870e-511"
+        },
+        {
+          "name": "planted full-basis relation recovered AND verified",
+          "ok": true,
+          "detail": "operating tol=1e-505 recovered prop=True verified=True resid=0.0 rel=0.0 (recomputed at 650); earlier attempts: []"
+        }
+      ]
+    }
+  },
+  "tiers": [
+    {
+      "tier": "T1-weight1-superset-of-3.1",
+      "dim": 11,
+      "prec_digits": 300,
+      "maxcoeff": 1000000000000000,
+      "tol": "1e-305",
+      "seconds": 2.5,
+      "steps": 3440,
+      "termination": "Could not find an integer relation. Norm bound: 1081671014358340",
+      "norm_bound": 1081671014358340,
+      "exhausted_coefficient_bound": true,
+      "relation": null,
+      "verified_hit": false
+    },
+    {
+      "tier": "T2-weight1-plus-double-poles",
+      "dim": 20,
+      "prec_digits": 300,
+      "maxcoeff": 1000000000000000,
+      "tol": "1e-305",
+      "seconds": 40.9,
+      "steps": 12845,
+      "termination": "Could not find an integer relation. Norm bound: 1030351565938651",
+      "norm_bound": 1030351565938651,
+      "exhausted_coefficient_bound": true,
+      "relation": null,
+      "verified_hit": false
+    },
+    {
+      "tier": "T3-plus-base100-poles",
+      "dim": 29,
+      "prec_digits": 300,
+      "maxcoeff": 1000000000,
+      "tol": "1e-305",
+      "seconds": 154.4,
+      "steps": 18333,
+      "termination": "Could not find an integer relation. Norm bound: 1108678281",
+      "norm_bound": 1108678281,
+      "exhausted_coefficient_bound": true,
+      "relation": null,
+      "verified_hit": false
+    },
+    {
+      "tier": "T4-full-33-with-polylogs",
+      "dim": 33,
+      "prec_digits": 300,
+      "maxcoeff": 1000000000,
+      "tol": "1e-305",
+      "seconds": 293.3,
+      "steps": 23981,
+      "termination": "Could not find an integer relation. Norm bound: 1057489996",
+      "norm_bound": 1057489996,
+      "exhausted_coefficient_bound": true,
+      "relation": null,
+      "verified_hit": false
+    },
+    {
+      "tier": "T5-full-33-prec500-full-height",
+      "dim": 33,
+      "prec_digits": 500,
+      "maxcoeff": 1000000000000000,
+      "tol": "1e-505",
+      "seconds": 751.4,
+      "steps": 36564,
+      "termination": "Could not find an integer relation. Norm bound: 1008198282029217",
+      "norm_bound": 1008198282029217,
+      "exhausted_coefficient_bound": true,
+      "relation": null,
+      "verified_hit": false
+    }
+  ],
+  "null_tiers": [
+    "T1-weight1-superset-of-3.1",
+    "T2-weight1-plus-double-poles",
+    "T3-plus-base100-poles",
+    "T4-full-33-with-polylogs",
+    "T5-full-33-prec500-full-height"
+  ],
+  "hits": []
+}
