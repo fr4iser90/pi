@@ -238,6 +238,46 @@ the structural hook Track B pulls on. Weber/eta quotients and E_2/E_6 at τ_d
 (the rest of step 2) are the follow-up; the singular moduli themselves are
 the constants any base-10 construction would have to consume.
 
+**Status (2026-12-17): step 3 done — first candidate-generation battery.**
+`scripts/trackb_candidate_generation.py` →
+`results/trackb_candidate_generation.json`. For each convergent rung c of the
+cube ladder (c³ > 1728, i.e. c > 12; the boundary c = 12 and j = 0 at d = 3
+are excluded) the Chudnovsky-shape summand w_k = (−1)^k (6k)!/((3k)!(k!)³)
+c^{−3k} is summed to its two moments S₀ = Σ w_k, S₁ = Σ k·w_k, and ONE 3-vector
+PSLQ per rung (never a stacked vector — the measured dimension trap) tests the
+Ramanujan shape A·S₀ + B·S₁ = q·√dd/π, dd = squarefree part of c (the
+Chudnovsky choice, a declared restriction). Four gates pass: summand
+self-test, the Chudnovsky control (reproduces the known relation exactly —
+the known best must register), convergence, and perturbed-relation rejection.
+Null only via parsed "Norm bound ≥ maxcoeff"; every hit re-verified at
+prec+150.
+
+Result: **6 of the 7 convergent rungs yield verified Ramanujan-type π
+identities; only d = 2 (c = 20) is a null** (exhausted the 10^15 bound, no
+relation):
+
+| d | c | identity (S₀ = Σw_k, S₁ = Σk·w_k) |
+|---|---|---|
+| 7 | 15 | 8·S₀ + 63·S₁ = 5√15/π |
+| 11 | 32 | 15·S₀ + 154·S₁ = 32√2/π |
+| 19 | 96 | 25·S₀ + 342·S₁ = 32√6/π |
+| 43 | 960 | 789·S₀ + 16254·S₁ = 640√15/π |
+| 67 | 5280 | 10177·S₀ + 261702·S₁ = 1760√330/π |
+| 163 | 640320 | 13591409·S₀ + 545140134·S₁ = 426880√10005/π (Chudnovsky) |
+
+Every relation was re-confirmed by an independent code path (exact-integer
+summand recurrence, distinct from the battery's) at 800 digits — relative
+residuals ~10^{-800}. The Chudnovsky series is therefore not an isolated
+miracle: it is the top rung of a cube-ladder family, one Ramanujan-type
+identity per Heegner number.
+
+Honest status of these hits: numerically verified identities, not yet proofs.
+Per §A.3 each needs symbolic certification (WZ pair or modular
+identification) before it counts as a theorem, plus a literature check to see
+which (if any) are new. And what they are NOT: these are π-computation
+(Ramanujan-type) identities at CM points, not base-10 digit-extraction
+formulas — the base-10 mapping of step 3's original target remains open.
+
 Honest expectation: no known construction maps CM data to a base-10 BBP
 formula. Track B searches for whether one exists; the §3.3/§4 meta-theorem is
 the prior against.
@@ -279,8 +319,13 @@ the prior against.
    owner decides).
 4. Evaluate the WZ toolchain (Maple license vs freud vs custom
    rational-summand WZ).
-5. [CM table done 2026-12-17] Track B.1 sprint, part 1: CM table for the
-   nine Heegner numbers — `scripts/trackb_cm_table.py`, all five gates pass,
-   `results/trackb_cm_table.json`. Part 2 (next): candidate generation —
-   first PSLQ battery against the shape Σ R(k)·10^{−k} = a + b·π with R(k)
-   built from the singular-modulus cube ladder.
+5. [CM table + first battery done 2026-12-17] Track B sprint. Part 1: CM
+   table — `scripts/trackb_cm_table.py`, five gates,
+   `results/trackb_cm_table.json`. Part 2: candidate generation —
+   `scripts/trackb_candidate_generation.py`,
+   `results/trackb_candidate_generation.json`: the Chudnovsky-shape summand
+   at each convergent cube-ladder rung gives 6 verified Ramanujan-type π
+   identities (d = 7, 11, 19, 43, 67, 163) and one null (d = 2); Chudnovsky
+   is the top rung, not an isolated miracle. Next: symbolic certification of
+   the six identities (WZ / modular identification, toolchain per item 4) and
+   a literature check; then the still-open base-10 mapping.

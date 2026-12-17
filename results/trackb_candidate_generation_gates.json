@@ -1,0 +1,47 @@
+{
+  "generated": "2026-12-17T20:06:50+0100",
+  "method": "3-vector PSLQ per CM cube-ladder rung on [S0*pi, S1*pi, sqrt(dd)], dd = squarefree part of c; summand (-1)^k (6k)!/((3k)!(k!)^3) c^-3k",
+  "params": {
+    "prec_digits": 300,
+    "maxcoeff": 1000000000000000,
+    "tol": "1e-305",
+    "maxsteps": 200000,
+    "verify_margin": 150
+  },
+  "divergence_boundary": {
+    "d": 1,
+    "disc": -4,
+    "c": 12,
+    "rate": 0.0
+  },
+  "residual_gaps": [
+    "squarefree helpers dd other than the squarefree part of c",
+    "summand shapes other than the Chudnovsky (6k)!/((3k)!(k!)^3) form (level-2 / cubic Borwein families)",
+    "any base-10 mapping of the CM data (open Track-B target)"
+  ],
+  "gates": {
+    "passed": true,
+    "checks": [
+      {
+        "name": "G1 summand recurrence + squarefree helper",
+        "ok": true,
+        "detail": "a_k matches (6k)!/((3k)!(k!)^3) for k=0..10"
+      },
+      {
+        "name": "G3 series converge (cutoff +50 digits)",
+        "ok": true,
+        "detail": "max relative deviation 7.646e-307"
+      },
+      {
+        "name": "G2 Chudnovsky control registers AND verifies",
+        "ok": true,
+        "detail": "relation=[13591409, 545140134, -426880] proportional_to_known=True verified=True rel=3.71e-476 (steps=11)"
+      },
+      {
+        "name": "G4 verifier rejects a perturbed relation",
+        "ok": true,
+        "detail": "perturbed relation rel=2.34e-6 verified=False (recomputed at 450); verifier rejected it"
+      }
+    ]
+  }
+}

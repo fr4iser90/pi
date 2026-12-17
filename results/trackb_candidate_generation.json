@@ -1,0 +1,422 @@
+{
+  "generated": "2026-12-17T20:07:02+0100",
+  "method": "3-vector PSLQ per CM cube-ladder rung on [S0*pi, S1*pi, sqrt(dd)], dd = squarefree part of c; summand (-1)^k (6k)!/((3k)!(k!)^3) c^-3k",
+  "params": {
+    "prec_digits": 300,
+    "maxcoeff": 1000000000000000,
+    "tol": "1e-305",
+    "maxsteps": 200000,
+    "verify_margin": 150
+  },
+  "divergence_boundary": {
+    "d": 1,
+    "disc": -4,
+    "c": 12,
+    "rate": 0.0
+  },
+  "residual_gaps": [
+    "squarefree helpers dd other than the squarefree part of c",
+    "summand shapes other than the Chudnovsky (6k)!/((3k)!(k!)^3) form (level-2 / cubic Borwein families)",
+    "any base-10 mapping of the CM data (open Track-B target)"
+  ],
+  "gates": {
+    "passed": true,
+    "checks": [
+      {
+        "name": "G1 summand recurrence + squarefree helper",
+        "ok": true,
+        "detail": "a_k matches (6k)!/((3k)!(k!)^3) for k=0..10"
+      },
+      {
+        "name": "G3 series converge (cutoff +50 digits)",
+        "ok": true,
+        "detail": "max relative deviation 7.646e-307"
+      },
+      {
+        "name": "G2 Chudnovsky control registers AND verifies",
+        "ok": true,
+        "detail": "relation=[13591409, 545140134, -426880] proportional_to_known=True verified=True rel=3.71e-476 (steps=11)"
+      },
+      {
+        "name": "G4 verifier rejects a perturbed relation",
+        "ok": true,
+        "detail": "perturbed relation rel=2.34e-6 verified=False (recomputed at 450); verifier rejected it"
+      }
+    ]
+  },
+  "rungs": [
+    {
+      "d": 7,
+      "c": 15,
+      "dd": 15,
+      "rate_digits_per_term": 0.2907,
+      "converged": true,
+      "series_terms": 1048,
+      "dim": 3,
+      "prec_digits": 300,
+      "maxcoeff": 1000000000000000,
+      "tol": "1e-305",
+      "seconds": 0.0,
+      "steps": 8,
+      "termination": "FOUND relation at iter 6/200000, error: 8.0e-307",
+      "norm_bound": null,
+      "exhausted_coefficient_bound": false,
+      "relation": [
+        8,
+        63,
+        -5
+      ],
+      "verified_hit": true,
+      "verification": {
+        "recompute_prec": 450,
+        "residual": "5.91e-456",
+        "relative": "2.42e-457"
+      },
+      "disc": -7
+    },
+    {
+      "d": 2,
+      "c": 20,
+      "dd": 5,
+      "rate_digits_per_term": 0.6655,
+      "converged": true,
+      "series_terms": 459,
+      "dim": 3,
+      "prec_digits": 300,
+      "maxcoeff": 1000000000000000,
+      "tol": "1e-305",
+      "seconds": 0.01,
+      "steps": 79,
+      "termination": "Could not find an integer relation. Norm bound: 1140993859437178",
+      "norm_bound": 1140993859437178,
+      "exhausted_coefficient_bound": true,
+      "relation": null,
+      "verified_hit": false,
+      "disc": -8
+    },
+    {
+      "d": 11,
+      "c": 32,
+      "dd": 2,
+      "rate_digits_per_term": 1.2779,
+      "converged": true,
+      "series_terms": 239,
+      "dim": 3,
+      "prec_digits": 300,
+      "maxcoeff": 1000000000000000,
+      "tol": "1e-305",
+      "seconds": 0.0,
+      "steps": 9,
+      "termination": "FOUND relation at iter 7/200000, error: 2.0e-307",
+      "norm_bound": null,
+      "exhausted_coefficient_bound": false,
+      "relation": [
+        15,
+        154,
+        -32
+      ],
+      "verified_hit": true,
+      "verification": {
+        "recompute_prec": 450,
+        "residual": "7.05e-458",
+        "relative": "1.5e-459"
+      },
+      "disc": -11
+    },
+    {
+      "d": 19,
+      "c": 96,
+      "dd": 6,
+      "rate_digits_per_term": 2.7093,
+      "converged": true,
+      "series_terms": 113,
+      "dim": 3,
+      "prec_digits": 300,
+      "maxcoeff": 1000000000000000,
+      "tol": "1e-305",
+      "seconds": 0.0,
+      "steps": 9,
+      "termination": "FOUND relation at iter 7/200000, error: 3.0e-309",
+      "norm_bound": null,
+      "exhausted_coefficient_bound": false,
+      "relation": [
+        -25,
+        -342,
+        32
+      ],
+      "verified_hit": true,
+      "verification": {
+        "recompute_prec": 450,
+        "residual": "1.96e-460",
+        "relative": "2.49e-462"
+      },
+      "disc": -19
+    },
+    {
+      "d": 43,
+      "c": 960,
+      "dd": 15,
+      "rate_digits_per_term": 5.7093,
+      "converged": true,
+      "series_terms": 54,
+      "dim": 3,
+      "prec_digits": 300,
+      "maxcoeff": 1000000000000000,
+      "tol": "1e-305",
+      "seconds": 0.0,
+      "steps": 12,
+      "termination": "FOUND relation at iter 10/200000, error: 1.0e-312",
+      "norm_bound": null,
+      "exhausted_coefficient_bound": false,
+      "relation": [
+        789,
+        16254,
+        -640
+      ],
+      "verified_hit": true,
+      "verification": {
+        "recompute_prec": 450,
+        "residual": "1.8e-460",
+        "relative": "7.26e-464"
+      },
+      "disc": -43
+    },
+    {
+      "d": 67,
+      "c": 5280,
+      "dd": 330,
+      "rate_digits_per_term": 7.9304,
+      "converged": true,
+      "series_terms": 39,
+      "dim": 3,
+      "prec_digits": 300,
+      "maxcoeff": 1000000000000000,
+      "tol": "1e-305",
+      "seconds": 0.0,
+      "steps": 8,
+      "termination": "FOUND relation at iter 6/200000, error: 4.0e-315",
+      "norm_bound": null,
+      "exhausted_coefficient_bound": false,
+      "relation": [
+        -10177,
+        -261702,
+        1760
+      ],
+      "verified_hit": true,
+      "verification": {
+        "recompute_prec": 450,
+        "residual": "1.23e-464",
+        "relative": "3.85e-469"
+      },
+      "disc": -67
+    },
+    {
+      "d": 163,
+      "c": 640320,
+      "dd": 10005,
+      "rate_digits_per_term": 14.1816,
+      "converged": true,
+      "series_terms": 22,
+      "dim": 3,
+      "prec_digits": 300,
+      "maxcoeff": 1000000000000000,
+      "tol": "1e-305",
+      "seconds": 0.0,
+      "steps": 11,
+      "termination": "FOUND relation at iter 9/200000, error: 8.0e-321",
+      "norm_bound": null,
+      "exhausted_coefficient_bound": false,
+      "relation": [
+        13591409,
+        545140134,
+        -426880
+      ],
+      "verified_hit": true,
+      "verification": {
+        "recompute_prec": 450,
+        "residual": "1.58e-468",
+        "relative": "3.71e-476"
+      },
+      "disc": -163
+    }
+  ],
+  "null_rungs": [
+    20
+  ],
+  "hits": [
+    {
+      "d": 7,
+      "c": 15,
+      "dd": 15,
+      "rate_digits_per_term": 0.2907,
+      "converged": true,
+      "series_terms": 1048,
+      "dim": 3,
+      "prec_digits": 300,
+      "maxcoeff": 1000000000000000,
+      "tol": "1e-305",
+      "seconds": 0.0,
+      "steps": 8,
+      "termination": "FOUND relation at iter 6/200000, error: 8.0e-307",
+      "norm_bound": null,
+      "exhausted_coefficient_bound": false,
+      "relation": [
+        8,
+        63,
+        -5
+      ],
+      "verified_hit": true,
+      "verification": {
+        "recompute_prec": 450,
+        "residual": "5.91e-456",
+        "relative": "2.42e-457"
+      },
+      "disc": -7
+    },
+    {
+      "d": 11,
+      "c": 32,
+      "dd": 2,
+      "rate_digits_per_term": 1.2779,
+      "converged": true,
+      "series_terms": 239,
+      "dim": 3,
+      "prec_digits": 300,
+      "maxcoeff": 1000000000000000,
+      "tol": "1e-305",
+      "seconds": 0.0,
+      "steps": 9,
+      "termination": "FOUND relation at iter 7/200000, error: 2.0e-307",
+      "norm_bound": null,
+      "exhausted_coefficient_bound": false,
+      "relation": [
+        15,
+        154,
+        -32
+      ],
+      "verified_hit": true,
+      "verification": {
+        "recompute_prec": 450,
+        "residual": "7.05e-458",
+        "relative": "1.5e-459"
+      },
+      "disc": -11
+    },
+    {
+      "d": 19,
+      "c": 96,
+      "dd": 6,
+      "rate_digits_per_term": 2.7093,
+      "converged": true,
+      "series_terms": 113,
+      "dim": 3,
+      "prec_digits": 300,
+      "maxcoeff": 1000000000000000,
+      "tol": "1e-305",
+      "seconds": 0.0,
+      "steps": 9,
+      "termination": "FOUND relation at iter 7/200000, error: 3.0e-309",
+      "norm_bound": null,
+      "exhausted_coefficient_bound": false,
+      "relation": [
+        -25,
+        -342,
+        32
+      ],
+      "verified_hit": true,
+      "verification": {
+        "recompute_prec": 450,
+        "residual": "1.96e-460",
+        "relative": "2.49e-462"
+      },
+      "disc": -19
+    },
+    {
+      "d": 43,
+      "c": 960,
+      "dd": 15,
+      "rate_digits_per_term": 5.7093,
+      "converged": true,
+      "series_terms": 54,
+      "dim": 3,
+      "prec_digits": 300,
+      "maxcoeff": 1000000000000000,
+      "tol": "1e-305",
+      "seconds": 0.0,
+      "steps": 12,
+      "termination": "FOUND relation at iter 10/200000, error: 1.0e-312",
+      "norm_bound": null,
+      "exhausted_coefficient_bound": false,
+      "relation": [
+        789,
+        16254,
+        -640
+      ],
+      "verified_hit": true,
+      "verification": {
+        "recompute_prec": 450,
+        "residual": "1.8e-460",
+        "relative": "7.26e-464"
+      },
+      "disc": -43
+    },
+    {
+      "d": 67,
+      "c": 5280,
+      "dd": 330,
+      "rate_digits_per_term": 7.9304,
+      "converged": true,
+      "series_terms": 39,
+      "dim": 3,
+      "prec_digits": 300,
+      "maxcoeff": 1000000000000000,
+      "tol": "1e-305",
+      "seconds": 0.0,
+      "steps": 8,
+      "termination": "FOUND relation at iter 6/200000, error: 4.0e-315",
+      "norm_bound": null,
+      "exhausted_coefficient_bound": false,
+      "relation": [
+        -10177,
+        -261702,
+        1760
+      ],
+      "verified_hit": true,
+      "verification": {
+        "recompute_prec": 450,
+        "residual": "1.23e-464",
+        "relative": "3.85e-469"
+      },
+      "disc": -67
+    },
+    {
+      "d": 163,
+      "c": 640320,
+      "dd": 10005,
+      "rate_digits_per_term": 14.1816,
+      "converged": true,
+      "series_terms": 22,
+      "dim": 3,
+      "prec_digits": 300,
+      "maxcoeff": 1000000000000000,
+      "tol": "1e-305",
+      "seconds": 0.0,
+      "steps": 11,
+      "termination": "FOUND relation at iter 9/200000, error: 8.0e-321",
+      "norm_bound": null,
+      "exhausted_coefficient_bound": false,
+      "relation": [
+        13591409,
+        545140134,
+        -426880
+      ],
+      "verified_hit": true,
+      "verification": {
+        "recompute_prec": 450,
+        "residual": "1.58e-468",
+        "relative": "3.71e-476"
+      },
+      "disc": -163
+    }
+  ]
+}
