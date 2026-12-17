@@ -1,0 +1,11 @@
+# Python build artifacts
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Test / tooling caches
+.pytest_cache/
+
+# Qwen Code temp files
+.qwen/tmp/
