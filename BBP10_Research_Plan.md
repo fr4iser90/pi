@@ -284,6 +284,21 @@ S₀(c) = [₂F₁(1/12, 5/12; 1; −1728/c³)]², the inner ₂F₁ sitting exa
 Clausen condition c = a+b+1/2 — so each identity couples a squared
 hypergeometric CM value to q√dd/π.
 
+**Route A started (2026-12-17): Eisenstein data at the CM points.**
+`scripts/trackb_eisenstein_cm.py` → `results/trackb_eisenstein_cm.json`
+computes E₂, E₄, E₆ at all nine Heegner points — the plan's "rest of step 2"
+and the raw material for the modular identification. Four gates pass:
+E₂(i) = 3/π exactly (residuum 0.0 — τ = i is the fixed point of τ → −1/τ, so
+the quasi-modular anomaly E₂(−1/τ) = τ²E₂(τ) − 6iτ/π pins the 1/π mechanism
+that is the inhomogeneity of every identity); E₄³ − E₆² = 1728·Δ at every
+point (cross-certifies the three q-expansions against each other); j = E₄³/Δ
+reproduces the tabulated singular moduli; convergence under a +25-term cutoff.
+Two structural notes: the hypergeometric argument is z = −1728/c³ = −(12/c)³
+(a negative perfect cube, since 1728 = 12³) — a cubic/Weber-structure hint;
+and at the top rung E₂ = E₄ = E₆ = 1 to working precision (|q| ~ e^{−40}), so
+the CM-point Eisenstein values alone do NOT reveal the ₃F₂ — the identification
+(WHICH modular object each ₃F₂ equals) is still the open step.
+
 Honest status of these hits: numerically verified identities, not yet proofs.
 Per §A.3 each needs symbolic certification (WZ pair or modular
 identification) before it counts as a theorem, plus a literature check to see
