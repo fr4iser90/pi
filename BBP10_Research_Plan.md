@@ -278,7 +278,11 @@ Structurally the moment series is a generalized hypergeometric: the summand
 ratio is a_{k+1}/a_k = 1728·(k+1/6)(k+1/2)(k+5/6)/(k+1)³ (1728 = 6⁶/27), so
 S₀(c) = ₃F₂(1/6, 1/2, 5/6; 1, 1; −1728/c³) and S₁ = −(c/3)·dS₀/dc. Each
 identity is therefore a CM-point evaluation of one ₃F₂ and its derivative —
-the natural home for the §A.3 certification (WZ / modular identification).
+the natural home for the §A.3 certification (WZ / modular identification). The
+square is explicit (Clausen-type, numerically verified at c = 15, 96, 640320):
+S₀(c) = [₂F₁(1/12, 5/12; 1; −1728/c³)]², the inner ₂F₁ sitting exactly on the
+Clausen condition c = a+b+1/2 — so each identity couples a squared
+hypergeometric CM value to q√dd/π.
 
 Honest status of these hits: numerically verified identities, not yet proofs.
 Per §A.3 each needs symbolic certification (WZ pair or modular
