@@ -6,13 +6,13 @@ Supplementary materials for the preprint "NCIF and the Conditional Impossibility
 
 ## Overview
 
-This repository accompanies the paper investigating the computational complexity of extracting arbitrary decimal digits from π using the Non-Carry Information Field (NCIF) framework. We establish conditional impossibility results for base-10 O(log n) digit extraction, showing that current O(n log³ n) methods via Chudnovsky are near-optimal under standard assumptions.
+This repository accompanies the paper investigating the computational complexity of extracting arbitrary decimal digits from π using the Non-Carry Information Field (NCIF) framework. We establish conditional impossibility results for base-10 O(log n) digit extraction; the best known method remains Chudnovsky at O(n log³ n), and its optimality is not proved.
 
 **Key Contributions:**
 - Formal NCIF theory with oracle equivalence theorem
 - Integer-relation (PSLQ) search for base-10 BBP formulas: no relation of coefficient height ≤ 10¹² (10¹⁵ at 300 digits) over 2,374,320 declared candidates, 0 hits (§3.1)
-- Carry-isolation analysis establishing κ(n) ∈ Ω(log² n)
-- p-adic barrier analysis demonstrating why base-10 is fundamentally harder than base-16
+- Carry-isolation measurement over the first 10⁶ positions of π: mean window κ = 1.222286, maximum 7 — the value equidistribution predicts — so precision is not the obstruction. The general upper bound is κ(x,n) ≤ (μ(x)−1+ε)n + 1 (Proposition 2); the earlier claim κ(n) ∈ Ω(log² n) is retracted (§3.2)
+- p-adic structure for p ∈ {2,5}: why base-10 extraction lacks the single-prime shape that makes base-16 work (Proposition 3). Structural only — no lower bound (§3.3)
 
 ---
 
@@ -24,6 +24,9 @@ This repository accompanies the paper investigating the computational complexity
 | `NCIF_Theory.tex` | LaTeX source (compressed version) |
 | `bibliography.bib` | BibTeX bibliography with key references |
 | `scripts/bbp10_search_mp.py` | §3.1 search: validation gates, PSLQ integer-relation test, enumeration of `scripts/jobs/` |
+| `scripts/kappa_measure.py` | §3.2 measurement: Chudnovsky digits in exact integers, κ(n) = r(n) + 1, gates K1–K7 |
+| `results/kappa_measurement.json` | §3.2 result: κ distribution over n = 1…10⁶, mean/max, controls, gate outcomes |
+| `tests/test_kappa.py` | κ instrument tests (32): planted boundaries, interval definition, sabotage controls, §3.3 valuations, gate exit code |
 | `phase2_investigation1_lis_pslq.py` | 9-candidate pattern smoke test; superseded by `scripts/bbp10_search_mp.py` (§3.1.1) |
 | `requirements.txt` | Python dependencies for reproducibility |
 
@@ -67,6 +70,31 @@ one fails. The declared space is then tested as an integer relation on
 - 0 hits among 349,350 distinct coefficient vectors (2,374,320 declared jobs), best 1.227e-05
 - `pslq_covers_declared_space: true` — every declared candidate implies a relation of height ≤ 7,200
 
+**Carry-isolation measurement (Section 3.2):**
+
+```bash
+python3 scripts/kappa_measure.py --selftest              # gates only
+python3 scripts/kappa_measure.py --positions 1000000     # the §3.2 result
+```
+
+`--positions` defaults to 100,000, which is **not** the committed result — pass 1000000 explicitly.
+The report goes to stdout and is written to `results/kappa_measurement.json` unless `--out` says
+otherwise; the exit code is non-zero if a gate failed.
+
+Seven gates run first — K1 the digit string against mpmath, K2 planted 0-run/9-run boundaries
+(κ = 2/3/6/12), K3 a negative control that must invent no window, K4 independent re-extraction at
+δ = 1…4, K5 the seeded random-digit control, K6 a distant known answer, K7 prefix consistency — and
+the script exits non-zero if one is missing. Digits come from Chudnovsky with binary splitting in
+exact integers and κ(n) = r(n) + 1 is read off the digit string, so no tolerance or precision sweep
+enters the measurement.
+
+**Expected output** (measured in this repo, 2026-10-09):
+- 7/7 gates pass → `results/kappa_measurement.json`, 14.46 s total, 10.97 s of it digit generation
+- over n = 1…10⁶: mean κ = 1.222286 (equidistribution predicts 1.2222…), maximum 7 at
+  n = 761 and n = 193033, counts 799935 / 180043 / 18052 / 1759 / 195 / 14 / 2 for κ = 1…7
+- controls: √2 mean 1.22158, e mean 1.21975, seeded random digits 1.22217
+- the retracted table `κ = ⌊ln²n⌋` is violated at every measured n ≥ 5 (§3.2.4)
+
 ### Parameters (from Section 7.2)
 
 ```
@@ -84,9 +112,9 @@ Integer relation: PSLQ, maxcoeff 1e12 (1e15 at 300 digits), maxsteps 200000
 
 **Theorem 1 (Oracle Equivalence):** True NCIF existence for π is constructively equivalent to random-access oracle existence.
 
-**Theorem 2 (Carry-Isolation Window):** κ(n) ∈ Ω(log² n) for extracting the n-th decimal digit of π.
+**Proposition 2 (Upper bound on the carry window):** κ(x,n) ≤ (μ(x)−1+ε)n + 1 for n ≥ n₀(ε), where μ(x) is the irrationality measure. For π, μ(π) < ∞ is classical, so a linear worst-case window suffices. Measured over n = 1…10⁶: mean κ = 1.222286, maximum 7 (§3.2). The previous "Theorem 2: κ(n) ∈ Ω(log² n)" is retracted — its only source was `estimated_extra = int(log(n)**2)` in `phase2_investigation1_lis_pslq.py:312`, a placeholder that was never measured (§3.2).
 
-**Theorem 3 (p-adic Barrier):** Dual p-adic barriers (p ∈ {2,5}) establish κ(n) ∈ Ω(log² n) from combined effects.
+**Proposition 3 (p-adic structure, p ∈ {2,5}):** d_n is fixed by two independent congruences (ℤ/10ℤ ≅ ℤ/2ℤ × ℤ/5ℤ), while base 16 = 2⁴ needs one. Structural, no lower bound. The previous "Theorem 3" is retracted: no p-adic computation existed in the repository, v_2(π − p/q) is not a defined quantity, and v_2(10ⁿ) = v_5(10ⁿ) = n exactly (§3.3, Appendix B).
 
 **Meta-Theorem (Conditional Impossibility):** Base-10 O(log n) extraction for π is impossible under standard assumptions unless either:
 - A base-10 BBP formula exists (currently unknown)
@@ -188,6 +216,13 @@ python3 scripts/bbp10_search_mp.py --selftest   # gates only
 python3 scripts/bbp10_search_mp.py              # the §3.1 result, 51 s measured
 ```
 
+- **Run the §3.2 carry-isolation measurement:**
+
+```bash
+python3 scripts/kappa_measure.py --selftest     # gates only
+python3 scripts/kappa_measure.py                # the §3.2 result, 14.46 s measured
+```
+
 - **Run BBP hex digit examples / Bellard quick test:**
 
 ```bash
@@ -205,6 +240,7 @@ nix-shell -p python312Packages.mpmath python312Packages.numpy --run "python3 scr
 
 **Expected runtimes / resource notes**
 
+- `scripts/kappa_measure.py` measured 14.46 s for n = 1…10⁶, of which 10.97 s is the Chudnovsky digit generation (1,000,080 digits = positions + margin, guard 20 ⇒ 70,523 terms at 14.1816 digits/term). Cost grows with the digit count, not with a precision sweep: κ is read off the digit string (§3.2.1). `--positions` scales it down for a quick check.
 - `phase2_investigation1_lis_pslq.py` tests 9 hard-coded candidates and prints only (measured 1 s); it is not the instrument behind §3.1 (§3.1.1). `scripts/bbp10_search_mp.py` measured 51 s at 150 digits, of which 29 s is the enumeration of 349,350 distinct vectors. Raising `--prec` or `--maxcoeff` increases the PSLQ effort, not the enumeration.
 - `pi_research/algorithms/bellard_algorithm.py` computes π via the Bellard series; for moderate precision (hundreds to low thousands of digits) it completes in seconds to minutes. Extracting extremely distant decimal digits (n > 1e5) is currently impractical with this script — use specialized libraries or distributed computation.
 - `pi_research/algorithms/bbp_algorithm.py` demonstrates BBP hexadecimal digit extraction (O(log n) in theory for hex digits). Converting BBP hex digits to decimal reliably for very large n requires careful carry handling and is not implemented as a constant-time conversion here.

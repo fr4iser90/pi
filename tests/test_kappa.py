@@ -156,6 +156,24 @@ def test_run_lengths_are_forward_correct():
             assert arr[i] == r, f'index {i}, digit {ch}'
 
 
+def test_a_failed_gate_fails_the_command(tmp_path, monkeypatch, capsys):
+    """The paper and README promise a non-zero exit code when a gate fails.  A gate that cannot
+    fail the process cannot block anything, so this pins the exit path, not the gate logic: the
+    gate verdict is fed in, the plumbing around it is what is under test."""
+    monkeypatch.setattr(km, 'run_controls', lambda digits, k1: ({'K_x': {'ok': False}}, False))
+    out = str(tmp_path / 'report.json')
+
+    assert km.main(['--selftest', '--positions', '60', '--out', out]) == 1
+    with open(out, encoding='utf-8') as f:
+        assert json.load(f)['gates_passed'] is False
+
+    monkeypatch.setattr(km, 'run_controls', lambda digits, k1: ({'K_x': {'ok': True}}, True))
+    assert km.main(['--selftest', '--positions', '60', '--out', out]) == 0
+    with open(out, encoding='utf-8') as f:
+        assert json.load(f)['gates_passed'] is True
+    capsys.readouterr()
+
+
 @pytest.fixture(scope='module')
 def measured():
     """The stored run plus a fresh recomputation of the whole kappa table."""
@@ -208,3 +226,69 @@ def test_measurement_rejects_the_log_squared_formula(measured):
         assert running * 3 < row['kappa_claimed_in_section_3_2'], (
             f"n={row['n']}: worst kappa so far {running} vs claimed "
             f"{row['kappa_claimed_in_section_3_2']}")
+
+
+# --- §3.3 / Appendix B: the p-adic numbers the paper now quotes ---------------------------------
+#
+# v_p is defined on nonzero rationals, so v_p(pi - p/q) has no value (§3.3, defect 1).  What is
+# defined — and what §3.3 and Appendix B now quote — is v_2(10^n) = v_5(10^n) = n and the
+# valuations of the continued-fraction denominators of pi; both are recomputed here.  Those
+# denominators are pinned to the published sequence first: the retracted "O(1/log^2 q)" numbers were
+# computed over continued-fraction *tail* denominators, a different sequence.
+
+
+def _vp(m: int, p: int) -> int:
+    m, c = abs(int(m)), 0
+    while m % p == 0:
+        m //= p
+        c += 1
+    return c
+
+
+def _cf_denominators(n_terms: int, digits: int = 400) -> list[int]:
+    """Denominators of the first n_terms convergents of pi, by exact integer Euclid.
+
+    A continued fraction run on an mpf loses digits at every reciprocal, so the denominator
+    sequence is only trustworthy while the quotients stay small; the retracted O(1/log^2 q)
+    numbers were in any case computed over continued-fraction *tail* denominators, which is a
+    different sequence.  Euclid on floor(pi*10^D)/10^D uses the same digit string the kappa
+    measurement uses and no floating point at all.
+    """
+    num, den = int('3' + km.pi_digit_string(digits)), 10 ** digits
+    quotients = []
+    for _ in range(n_terms):
+        assert den != 0, 'the rational expansion terminated early'
+        a = num // den
+        quotients.append(a)
+        num, den = den, num - a * den
+
+    qkm2, qkm1, out = 1, 0, []
+    for a in quotients:
+        q = a * qkm1 + qkm2
+        out.append(q)
+        qkm2, qkm1 = qkm1, q
+    return out
+
+
+def test_valuations_of_the_extraction_denominator_are_exactly_n():
+    for n in (10, 10**2, 10**3, 10**4, 10**5):
+        assert _vp(10**n, 2) == n and _vp(10**n, 5) == n
+
+
+def test_cf_denominator_valuations_have_no_decay_law():
+    den = _cf_denominators(24)
+    # pinned to the published sequence before any valuation is read off it
+    assert den[:10] == [1, 7, 106, 113, 33102, 33215, 66317, 99532, 265381, 364913]
+    assert den[-1] == 1709690779483
+    assert all(den[i] < den[i + 1] for i in range(len(den) - 1)), 'denominators must grow'
+    assert max(den) < 10**21
+    twos = [_vp(q, 2) for q in den]
+    fives = [_vp(q, 5) for q in den]
+    assert twos.count(0) == 15, "half the denominators are odd: no decay, mostly zero"
+    assert max(twos) == 6 and den[twos.index(6)] == 567663097408
+    assert max(fives) == 2 and den[fives.index(2)] == 1142027682075
+    # v_2 = 6 and v_5 = 2 occur at log2 q ~ 39 and 40, i.e. at the largest denominators of the
+    # list rather than the smallest — the opposite of decay in q.
+    assert math.log2(den[twos.index(6)]) > 38 and math.log2(den[fives.index(2)]) > 39
+    assert math.log2(den[-1]) > 40
+

@@ -1,0 +1,58 @@
+{
+  "generated": "2026-12-17T11:50:56+0100",
+  "prec_digits": 150,
+  "maxcoeff": 1000000000000,
+  "maxsteps": 200000,
+  "target_rate_digits_per_term": 14.18164746272548,
+  "global_d_helpers": [
+    1,
+    2,
+    3,
+    5,
+    6,
+    7,
+    10,
+    15,
+    21,
+    33,
+    35,
+    65,
+    77,
+    105
+  ],
+  "gates": {
+    "passed": true,
+    "checks": [
+      {
+        "name": "G1 Chudnovsky identity recovered (SB, D=640320)",
+        "ok": true,
+        "detail": "rel=[13591409, 545140134, -426880] nt=13 triple_proportional=True confirm=True resid=1.619e-319 slices=16"
+      },
+      {
+        "name": "G2 Ramanujan identity recovered (SA4, D=396)",
+        "ok": true,
+        "detail": "rel=[4412, 105560, -9801] nt=21 triple_proportional=True confirm=True resid=1.051e-316 slices=15"
+      },
+      {
+        "name": "G3 perturbed D=640321 does NOT register",
+        "ok": true,
+        "detail": "no relation on any of 15 slices, 15 exhausted the bound"
+      },
+      {
+        "name": "G4 PSLQ recovers a planted relation",
+        "ok": true,
+        "detail": "coeffs=[-3, 7, -5] residual=0.000e+00"
+      },
+      {
+        "name": "G5 truncation tail below 1e-(prec+5)",
+        "ok": true,
+        "detail": "max |S(prec) - S(prec+50)| = 3.024e-171"
+      },
+      {
+        "name": "G6 rate formula matches exact term ratio",
+        "ok": true,
+        "detail": "max deviation 0.00054 digits/term at k=2000"
+      }
+    ]
+  }
+}

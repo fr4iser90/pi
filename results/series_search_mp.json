@@ -1,0 +1,101 @@
+{
+  "generated": "2026-12-17T11:51:14+0100",
+  "prec_digits": 150,
+  "maxcoeff": 1000000000000,
+  "maxsteps": 200000,
+  "target_rate_digits_per_term": 14.18164746272548,
+  "global_d_helpers": [
+    1,
+    2,
+    3,
+    5,
+    6,
+    7,
+    10,
+    15,
+    21,
+    33,
+    35,
+    65,
+    77,
+    105
+  ],
+  "gates": {
+    "passed": true,
+    "checks": [
+      {
+        "name": "G1 Chudnovsky identity recovered (SB, D=640320)",
+        "ok": true,
+        "detail": "rel=[13591409, 545140134, -426880] nt=13 triple_proportional=True confirm=True resid=1.619e-319 slices=16"
+      },
+      {
+        "name": "G2 Ramanujan identity recovered (SA4, D=396)",
+        "ok": true,
+        "detail": "rel=[4412, 105560, -9801] nt=21 triple_proportional=True confirm=True resid=1.051e-316 slices=15"
+      },
+      {
+        "name": "G3 perturbed D=640321 does NOT register",
+        "ok": true,
+        "detail": "no relation on any of 15 slices, 15 exhausted the bound"
+      },
+      {
+        "name": "G4 PSLQ recovers a planted relation",
+        "ok": true,
+        "detail": "coeffs=[-3, 7, -5] residual=0.000e+00"
+      },
+      {
+        "name": "G5 truncation tail below 1e-(prec+5)",
+        "ok": true,
+        "detail": "max |S(prec) - S(prec+50)| = 3.024e-171"
+      },
+      {
+        "name": "G6 rate formula matches exact term ratio",
+        "ok": true,
+        "detail": "max deviation 0.00054 digits/term at k=2000"
+      }
+    ]
+  },
+  "scan": {
+    "candidates_tested": 1500,
+    "confirmed_hits": [],
+    "unconfirmed_relations": [],
+    "inconclusive_terminations": [],
+    "per_range": [
+      {
+        "family": "SB",
+        "sign": -1,
+        "D_lo_declared": 640321,
+        "D_lo_effective": 640321,
+        "D_hi": 640820,
+        "rate_at_lo": 14.181649497461901,
+        "tested": 500,
+        "hits": 0,
+        "seconds": 20.71
+      },
+      {
+        "family": "SA4",
+        "sign": 1,
+        "D_lo_declared": 14046,
+        "D_lo_effective": 14046,
+        "D_hi": 14545,
+        "rate_at_lo": 14.181970691009223,
+        "tested": 500,
+        "hits": 0,
+        "seconds": 20.52
+      },
+      {
+        "family": "SA6",
+        "sign": 1,
+        "D_lo_declared": 1387,
+        "D_lo_effective": 1387,
+        "D_hi": 1886,
+        "rate_at_lo": 14.183551264137847,
+        "tested": 500,
+        "hits": 0,
+        "seconds": 19.99
+      }
+    ],
+    "null_result_covers_declared_space": true,
+    "total_seconds": 61.22
+  }
+}

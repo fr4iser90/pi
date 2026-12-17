@@ -13,9 +13,9 @@ This paper introduces Non-Carry Information Fields (NCIF), a mathematical framew
 
 Through information-theoretic analysis, we demonstrate that practical NCIF implementation requires either oracle access or preprocessing costs exceeding the number's Kolmogorov complexity. For π in base 10, we establish that True NCIF existence remains open and equivalent to oracle existence.
 
-We present systematic investigations: (1) an integer-relation (PSLQ) search for base-10 BBP-type formulas finds no relation of coefficient height ≤ 10¹² (10¹⁵ at 300 digits) over 2,374,320 declared candidates; (2) carry-isolation analysis establishes κ(n) ∈ Ω(log² n); (3) p-adic barrier analysis for p ∈ {2,5} demonstrates why base-10 extraction is fundamentally more costly than base-16.
+We present systematic investigations: (1) an integer-relation (PSLQ) search for base-10 BBP-type formulas finds no relation of coefficient height ≤ 10¹² (10¹⁵ at 300 digits) over 2,374,320 declared candidates; (2) a carry-isolation measurement over the first 10⁶ positions of π gives mean window κ = 1.222286 and maximum 7 — the value predicted by equidistribution — so precision is not the obstruction, the general bound being κ(x,n) ≤ (μ(x)−1+ε)n + 1 and no super-logarithmic lower bound being known for π; (3) p-adic barrier analysis for p ∈ {2,5} describes structurally why base-10 extraction lacks the single-prime shape that makes base-16 work, without a formal lower bound.
 
-Our meta-theorem establishes conditional impossibility: base-10 O(log n) extraction for π is impossible under standard assumptions unless either a base-10 BBP formula exists or True NCIF exists. Current O(n log³ n) methods via Chudnovsky are near-optimal.
+Our meta-theorem establishes conditional impossibility: base-10 O(log n) extraction for π is impossible under standard assumptions unless either a base-10 BBP formula exists or True NCIF exists. Its precision premise is conditional (§4.1): a uniform window of width w(n) at every position requires ‖10ⁿπ‖ ≥ 10^{−w(n)}, which is not known for π and is not supplied by (A2). The best known method remains Chudnovsky at O(n log³ n) bit complexity for the required prefix; optimality is not proved (§6.1).
 
 **Keywords**: Computational complexity, Information theory, Oracle complexity, Digital extraction, Number theory, p-adic analysis
 
@@ -516,42 +516,72 @@ counts must be reproduced from scratch by a fresh run.
 
 ---
 
-### 3.3 p-adic Barriers (p ∈ {2,5})
+### 3.3 p-adic Structure (p ∈ {2,5})
 
-**Objective**: Establish why base-10 is fundamentally harder than base-16.
+**Objective**: Establish what distinguishes base 10 from base 16, and what that does — and does
+not — imply for extraction cost.
 
-**Key Insight**: Base 10 = 2·5 requires handling two distinct primes.
+**What this section claimed before.** Theorem 3 stated "κ(n) ∈ Ω(log² n) from combined p-adic
+effects" on a four-point proof structure and referred to Appendix B for the valuations. Audited
+2026-10: **no p-adic computation exists anywhere in the repository.** A search over every file
+(`scripts/`, `pi_research/`, `notebooks/`, `logs/`, `results/`, top level) for `valuation`,
+`p_adic`, `padic`, `Q(S)`, `λ₂/λ₅` and the density figures returns only prose in this document, a
+stub printed as Appendix C3 (`def p_adic_valuation(number, prime, precision): … pass`), and two
+lines that say *"Next: Investigation 2 (Carry-Isolation) and Investigation 3 (p-adic)"*
+(`phase2_investigation1_lis_pslq.py:351`, echoed in `logs/pslq_large_run.log:66`) — a forward
+reference, never executed. The number the theorem quoted is the one §3.2 retracted, so it did not
+independently support anything.
 
-**Theorem 3** (p-adic Barrier). Under 2-adic and 5-adic constraints for base-10 extraction:
+Three defects remain even if data were supplied:
 
-1. **2-adic component**: O(log² n) carry effects from factor 2
-2. **5-adic component**: O(log² n) carry effects from factor 5
-3. **Combined**: Must resolve both → dual-adic complexity
-4. **Result**: κ(n) ∈ Ω(log² n) from combined p-adic effects
+1. **`v_2(π − p/q)` is not a defined quantity.** v_p is defined on nonzero rationals; π − p/q is
+   not rational. The only natural surrogate is the valuation of the denominator, v_p(q).
+2. **Under that surrogate the p-adic data carries no n-dependence.** Extraction uses denominator
+   10ⁿ, and v_2(10ⁿ) = v_5(10ⁿ) = n exactly (checked at n = 10, 10², 10³, 10⁴, 10⁵): linear with
+   slope 1, no fluctuation. A rigid linear term cannot produce a window fluctuating like log² n;
+   every n-dependence of κ comes from the archimedean factor ‖10ⁿπ‖ (§3.2.1).
+3. **Appendix B's decay law has no measured counterpart.** For the continued-fraction denominators
+   q_k of π (first 24 convergents, from exact integer Euclid on ⌊π·10⁴⁰⁰⌋/10⁴⁰⁰ so that no floating
+   point enters; q_k < 10²¹): v_2(q_k) = 0 for 15 of the 24, max v_2 = 6 at q = 567663097408,
+   max v_5 = 2 at q = 1142027682075, while log₂ q_k reaches 40.6. The two largest valuations occur
+   at log₂ q ≈ 39 and 40, i.e. at the largest denominators of the list rather than the smallest.
+   A valuation of an integer is a non-negative integer, and here it is zero most of the time — which
+   is not "decays as O(1/log² q)". The count and the maxima are recomputed
+   by `tests/test_kappa.py::test_cf_denominator_valuations_have_no_decay_law`, which first checks
+   q_k ∈ {1, 7, 106, 113, 33102, …} so the statement cannot drift onto a different sequence.
 
-**Comparison**:
+**Proposition 3** (structure of the decimal denominators; no bounds). *(i) d_n(x) = ⌊10ⁿx⌋ mod 10
+is fixed by ⌊10ⁿx⌋ modulo 2 and modulo 5, and these conditions are independent
+(ℤ/10ℤ ≅ ℤ/2ℤ × ℤ/5ℤ). (ii) For a rational a/10^k in lowest terms, v₂(a/10^k) = v₂(a) − k and
+v₅(a/10^k) = v₅(a) − k: both primes divide every decimal denominator to the same order. (iii) If
+b = p^m, denominators of base-b fractions are powers of a single prime, so one congruence
+analysis modulo p^t describes the whole tail.*
+
+*Proof.* (i) and (ii) are the Chinese remainder theorem and the definition of v_p on ℚ^×. For
+(iii), write a truncated base-b tail as A/p^{mt}; its contribution to position n is determined by
+A mod p^{mt−n}, a single modulus. ∎
+
+**What this does and does not give.** Base 16 = 2⁴ has a single prime, so the modular bookkeeping
+of a tail is one-sided; that is the shape BBP-16 exploits — together with an identity for π whose
+existence is a theorem, not a guess. Base 10 = 2·5 forces both primes to be controlled and
+recombined. That is a difference in **available technique**. It is not a lower bound: nothing above
+excludes a base-10 identity for π, and §3.1 only shows that none lies in a declared,
+height-bounded class.
 
 ```
 Base 16 = 2⁴:
-  → Single prime (2)
-  → Single carry mechanism
-  → Cleaner structure → BBP works
+  → one prime, one congruence argument per tail (Proposition 3(iii))
+  → and an identity for π is known (BBP-16, §9.1)
+  → O(log n) extraction
 
 Base 10 = 2·5:
-  → Two primes
-  → Dual carry mechanisms interfere
-  → Information-theoretically more costly
-  → BBP fails
+  → two primes, CRT-combined (Proposition 3(i))
+  → denominators divisible by both to order k (Proposition 3(ii))
+  → no identity for π known in this shape (§3.1 bounds a class, not the space)
+  → O(log n) extraction unknown
 ```
 
-**Proof Structure**:
-
-1. **v_2(π - approximation)**: Controls 2-adic information flow
-2. **v_5(π - approximation)**: Controls 5-adic information flow  
-3. **Combined effect**: Cannot circumvent dual-carriage requirement
-4. **Lower bound**: κ(n) ∈ Ω(log² n) established
-
-See Appendix B for p-adic valuations of selected series.
+See Appendix B for the valuations that were measured and what they do not support.
 
 ---
 
@@ -569,46 +599,76 @@ Under assumptions:
   (A4) Standard computational model (no oracles)
 
 Then:
-  
-(1) Carry-isolation window: κ(n) ∈ Ω(log² n)
-(2) p-adic barriers (p ∈ {2,5}) prevent sublinear extraction
-(3) Base-10 digit extraction for π fundamentally requires:
-    - Ω(n) operations (compute π to n places)
-    - Current optimum: O(n log³ n) via Chudnovsky
-(4) Sublinear extraction (O(log n) or O(1)) is conditionally impossible
-    
+
+(1) PRECISION PREMISE (conditional, not a lower bound). Digit n follows from an approximation
+    with error 10^-(n+w) iff 10^-w < min(f_n, 1-f_n), f_n = {10^n π} (§3.2.1). Measured over
+    n ≤ 10^6: mean κ = 1.222286, max 7, so w = 7 suffices at every measured position. In the
+    worst case w ≤ (μ(π)−1+ε)n + 1 (Proposition 2), i.e. linear. A window that stays below a
+    given w(n) at every position requires ‖10ⁿπ‖ > 10^-w(n) for all n; the old claim
+    κ(n) ∈ Ω(log² n) requires the opposite inequality ‖10ⁿπ‖ ≤ 10^(-log² n + 1) at almost every
+    n. Neither is known for π, and (A2) supplies neither: normality fixes block densities, not
+    the extremes of the run length.
+(2) STRUCTURE PREMISE. Sublinear extraction is known only through spigot series whose
+    denominators split over the base's primes. §3.1 finds no such relation of coefficient height
+    ≤ 1e12 (1e15 at 300 digits) over the declared space; §3.3 explains the asymmetry (single
+    prime 2 for base 16, two primes 2 and 5 for base 10) but establishes no lower bound.
+(3) Known methods therefore compute π to n places to obtain digit n: Ω(n) operations, current
+    optimum O(n log³ n) via Chudnovsky. No argument is known that excludes a method not of the
+    form in (2) — that is the open part of the problem, and it is an assumption here, not a
+    conclusion.
+(4) Sublinear extraction (O(log n) or O(1)) is therefore impossible under (A1)–(A4) unless it
+    exhibits a base-10 BBP-type identity for π (contradicting A3) or oracle access (True NCIF,
+    Theorem 1). The content of this section is the reduction, not an unconditional lower bound.
+
 IMPLICATION:
   O(log n) extraction only possible if:
     - Base-10 BBP formula discovered (major breakthrough)
     - Oracle access granted (True NCIF exists)
-    - Information-theoretic barrier violated (unlikely)
+    - A route past (2) is found that does not compute n digits (open; no candidate known)
 ```
 
 ### 4.2 Proof Sketch
 
-**Step 1**: By Investigation 3.1, no BBP-10 formula exists in tested parameter space.
+**Step 1**: By §3.1, no base-10 spigot relation exists in the declared search space, for
+coefficient height ≤ 1e12 at 150 digits and ≤ 1e15 at 300 digits, and by Lemma 3.1 none in that
+space can exceed height 7,200.
 
-**Step 2**: By Investigation 3.2, carry-isolation requires κ(n) ∈ Ω(log² n).
+**Step 2**: By §3.2, precision is not the binding constraint: the measured window is 1.222286
+digits on average and 7 at worst over the first 10⁶ positions, and Proposition 2 bounds it by
+(μ(π)−1+ε)n + 1 in general, so computing π to n + O(n) places can never fail for carry reasons.
+A window that is *forced* to be large would need ‖10ⁿπ‖ ≤ 10^{−w(n)+1} (§3.2.5) and is not
+available for any w(n) → ∞.
 
-**Step 3**: By Investigation 3.3, p-adic barriers (p ∈ {2,5}) establish fundamental limits.
+**Step 3**: Hence any sublinear method must produce digit n without evaluating n digits of an
+expansion — i.e. by summing a tail directly. §3.3 shows why the base-10 denominators make that
+shape rare: 10 = 2·5 has no prime-power congruence class with a single prime, so cancellation
+cannot isolate one position the way 16 = 2⁴ does. This is a structural observation, not a bound.
 
-**Step 4**: Combining (2) and (3): κ(n) ∈ Ω(log² n) from both carry effects and p-adic constraints.
+**Step 4**: Under (A3) no such series exists, so within the known techniques the only route to
+digit n is to compute π to n places: Ω(n) operations, O(n log³ n) achievable.
 
-**Step 5**: Therefore: O(1) extraction impossible. O(log n) would require base-10 BBP (unknown) or oracle (NCIF-equivalent).
+**Step 5**: The remaining escape is an oracle-like object: a representation from which position
+n is read without the preceding ones. By Theorem 1 that is equivalent to True NCIF existence,
+which (A4) excludes in the standard model.
 
-**Step 6**: If O(log n) were possible without BBP-10, then either κ(n) ∈ O(1) (contradicting Step 2) or True NCIF exists (requiring oracle).
+**Step 6**: Therefore, under (A1)–(A4), sublinear base-10 extraction for π implies a
+contradiction of (A3) or of (A4). Nothing in the chain uses a lower bound on κ, so the conclusion
+no longer depends on the retracted Θ(log² n) claim; it depends on (A3) and on the absence of a
+method outside the class of (2).
 
-**Conclusion**: Conditional impossibility established.
+**Conclusion**: Conditional impossibility, in the sense of the reduction stated above.
 
 ### 4.3 Dependencies
 
 **Required Results**:
 1. Integer-relation (PSLQ) search → no relation of coefficient height ≤ 1e12 over the declared space (§3.1.4)
-2. Carry-isolation analysis → κ(n) ∈ Ω(log² n)
-3. p-adic analysis → Dual barriers for p ∈ {2,5}
-4. Oracle equivalence → True NCIF ⇔ Oracle
+2. Carry-isolation measurement → κ at the equidistribution level, mean 1.222286, max 7 for n ≤ 10⁶ (§3.2.4); worst case linear via Proposition 2
+3. p-adic analysis → structural asymmetry of the primes {2,5} (§3.3); no formal bound
+4. Oracle equivalence → True NCIF ⇔ Oracle (Theorem 1)
 
-**Independence**: Results (2) and (3) are relatively independent, both pointing to κ(n) ∈ Ω(log² n).
+**Independence**: (1) and (3) are independent lines of evidence about the *structure* of base-10
+extraction; neither is a lower bound. (2) is a measurement and constrains the *precision*
+question only. The meta-theorem stands on (A3), not on any of the three.
 
 ---
 
@@ -621,9 +681,13 @@ IMPLICATION:
 the theoretically infinite space of base-10 series. Residues b ≡ 0, 2 mod 10, denominators
 other than 10k + b, and relations of larger height remain open.
 
-**Empirical vs. Theoretical**: Carry-isolation bounds are primarily empirical. A theoretical proof of κ(n) ∈ Ω(log² n) would strengthen results.
+**Precision: measured, not bounded**: §3.2 gives an exact reading of κ and one upper bound
+(Proposition 2). There is no lower bound for π. The gap is not a matter of proof technique inside
+complexity theory: by (∗) of §3.2.1, proving κ(π,n) ≥ 2 for infinitely many n already requires
+that the digits 0 and 9 occur infinitely often in the decimal expansion of π, which is open. The
+retracted Θ(log² n) claim should not be read as a weakened version of a true statement.
 
-**p-adic Analysis**: We establish barriers but do not prove formal lower bounds on 2-adic/5-adic carry propagation rates.
+**p-adic Analysis**: We describe barriers but do not prove formal lower bounds on 2-adic/5-adic carry propagation rates.
 
 **NCIF Theory**: True NCIF existence remains undecided. Oracle equivalence establishes logical equivalence but does not resolve the existence question.
 
@@ -655,29 +719,36 @@ other than 10k + b, and relations of larger height remain open.
 
 ## 6. Practical Implications
 
-### 6.1 Why Chudnovsky is Near-Optimal
+### 6.1 How Near-Optimal Is Chudnovsky?
 
 **Current Method**: Chudnovsky with binary splitting achieves O(n log³ n).
 
-**Why This Cannot Be Improved**:
-1. Must compute π to n decimal places
-2. Carry-isolation bound: κ(n) ∈ Ω(log² n)
-3. Computational overhead: O(n log n) from binary splitting
+**Where the cost actually sits**:
+1. Producing n digits of π: O(n log³ n) with binary splitting (Chudnovsky, §9.2).
+2. The carry window on top of that is negligible: κ has mean 1.2223 and is at most (μ(π)−1+ε)n + 1
+   in the worst case (§3.2), so it changes no exponent.
+3. Therefore the cost is the digit generation, not the precision needed to read a digit off it.
 
-**Result**: O(n log³ n) is near-optimal given information-theoretic constraints.
+**Result**: O(n log³ n) is the best *known* method. It is not proved optimal: what makes it hard to
+beat is the absence of a sublinear route to digit n — assumption (A3) plus Proposition 3 — not a
+precision barrier.
 
 **Better Methods?**:
-- Sub-quadratic binary splitting: Unlikely without breakthrough
-- Better base conversion: Hex→decimal inherently costly
+- Sub-quadratic binary splitting: improves the exponent on step 1 only
+- Better base conversion: Hex→decimal still costs Ω(n) once the value is needed
 - Precomputation: Limited by memory and storage
 
 ### 6.2 What Window Extraction Would Mean
 
 **Question**: Could we extract digits from a "window" [n-Δ, n+Δ]?
 
-**Answer**: Would still require κ(n) extra precision (Ω(log² n)) and growing window size Δ, offering no improvement over full extraction.
+**Answer**: A window buys nothing. Given π to n + κ(n) places the digit is already determined (§3.2.1)
+— κ measured 1.2223 on average, 7 at worst — and the window's contents still have to be produced,
+which is the n-digit computation one started with.
 
-**Why It Doesn't Help**: To determine digit n, must resolve carry from all preceding digits. A logarithmic window is insufficient.
+**Why It Doesn't Help**: Only digits immediately after n can flip d_n, and only through a run of 0s
+or 9s (§3.2.1). There is no accumulating carry from "all preceding digits" to resolve; the cost is
+producing the position, not stabilising it.
 
 ### 6.3 Alternative Approaches
 
@@ -704,15 +775,26 @@ other than 10k + b, and relations of larger height remain open.
 The pattern-search path of `phase2_investigation1_lis_pslq.py` was repaired (§3.1.1) but is
 not the instrument that produced §3.1.4.
 
-**Carry-Isolation Tests**: Empirical precision measurements
-- Test positions: n ∈ [100, 10⁶]
-- Measure extra precision needed
-- Plot κ(n) vs n
+**Carry-isolation measurement**: `scripts/kappa_measure.py` → `results/kappa_measurement.json`
+- Digits from Chudnovsky with binary splitting in exact integers; κ(n) = r(n) + 1 read off the
+  digit string (§3.2.1), so no precision sweep and no tolerance is involved
+- Positions n = 1…10⁶ with margin 80; gates K1–K7 (§3.2.3), exit code non-zero if one is missing
+- Controls: √2, e, seeded random digits; independent re-extraction at δ = 1…4 (K4)
+- Runtime 14.46 s total (10.97 s digit generation); `--selftest` runs the gates only
 
-**p-adic Analysis**: Valuation computations
-- 2-adic: v_2(π - approximation)
-- 5-adic: v_5(π - approximation)
-- Combined bounds
+```bash
+python3 scripts/kappa_measure.py --positions 1000000 --out results/kappa_measurement.json
+python3 -m pytest -q            # 32 tests: planted boundaries, interval definition, sabotage,
+                                # §3.3 valuations, and the gate exit code
+```
+
+`phase2_investigation1_lis_pslq.py:292-318` contains the earlier `test_carry_isolation_window()`
+preview that printed `int(log(n)**2)`; it was never the instrument and is kept only as the source
+of the retracted claim (§3.2).
+
+**p-adic structure**: nothing to run. No valuation computation exists in this repository (§3.3
+audit); Proposition 3 is elementary and Appendix B records what was measured against the retracted
+decay law.
 
 ### 7.2 Seeds and Parameters
 
@@ -740,11 +822,14 @@ verbatim.
 
 ### 7.3 Data
 
-**Search Results**: Documented in Appendix A  
-**Empirical κ(n)**: Provided in Section 3.2  
-**p-adic Valuations**: Provided in Appendix B
+**Search results**: documented in Appendix A
+**Empirical κ(n)**: `results/kappa_measurement.json` — full distribution, mean and maximum,
+prefix maxima, gates K1–K7, and the √2 / e / random-digit controls (§3.2.4)
+**p-adic data**: the valuations actually computed, and what they do not support, in Appendix B
 
-**Code Availability**: All simulation code included in repository.
+**Code availability**: `scripts/kappa_measure.py`, `scripts/bbp10_search_mp.py`,
+`scripts/jobs/params_chunk_*.json` and `tests/test_kappa.py` are in the repository; the retracted
+snippets that used to appear as Appendix C2 and C3 have been replaced by the code that ran.
 
 ---
 
@@ -752,7 +837,11 @@ verbatim.
 
 Several directions merit further investigation:
 
-**Theoretical Strengthening**: While our empirical evidence strongly supports κ(n) ∈ Ω(log² n), a rigorous theoretical proof would significantly strengthen these results. Understanding the precise relationship between transcendence properties and carry propagation rates remains an open problem.
+**Precision premise**: the measurement gives κ = 1.222286 on average and 7 at worst over 10⁶ positions; what is missing is a lower bound. Proving κ(π, n) ≥ 2 for infinitely many n already requires infinitely many 0s and 9s in the decimal expansion of π (§5.1), and a window forced to be large would require ‖10ⁿπ‖ ≤ 10^{−w(n)+1} infinitely often (§4.1). Any such result would raise the unconditional content of §3.2 from "consistent with O(1)" to a growth law.
+
+**p-adic content**: Proposition 3 is structural only. Turning it into a lower bound would mean
+showing that no base-10 series can collapse the two congruences of part (iii) into one — see §4.3,
+result 3, which remains open.
 
 **Extended BBP Search**: The integer-relation result of §3.1 closes a height-bounded part of the declared space. Extending it means larger coefficient heights, the residues b ≡ 0, 2 mod 10, and series whose denominators are not of the form 10k + b.
 
@@ -848,21 +937,35 @@ to 1e12 (§3.1.4).
 
 ---
 
-### Appendix B: p-adic Valuations
+### Appendix B: p-adic Data (p ∈ {2,5})
 
-**B1: 2-adic Valuation of π - Rational Approximations**
+**What was claimed**: "v_2(π − p/q) decays as O(1/log² q)" (B1) and the same for v_5 (B2),
+"establishing base-10 as worst case among prime-power bases" (Combined Effect). Nothing in this
+appendix was computed; the audit is §3.3. What follows replaces all three entries.
 
-Analysis of v_2(π - p/q) for rational approximations p/q.
+**B1: the quantities that are defined, and their values**
 
-**Key Finding**: v_2 decays as O(1/log² q), contributing to κ(n) ∈ Ω(log² n) bound.
+v_p is defined on nonzero rationals, so π − p/q has no valuation (§3.3, defect 1). The two
+quantities that do have a value, computed directly:
 
-**B2: 5-adic Valuation**
+| Quantity | Measured | Where to recompute |
+|----------|----------|--------------------|
+| v_2(10ⁿ), v_5(10ⁿ) — the denominator extraction uses | equal to n exactly at n = 10, 10², 10³, 10⁴, 10⁵ | §3.3 defect 2 |
+| v_2(q_k), v_5(q_k) over the first 24 continued-fraction denominators of π (exact integer Euclid on ⌊π·10⁴⁰⁰⌋/10⁴⁰⁰, q_k < 10²¹) | v_2 = 0 for 15 of 24, max v_2 = 6 at q = 567663097408; max v_5 = 2 at q = 1142027682075; log₂ q_k ≤ 40.6 | `tests/test_kappa.py::test_cf_denominator_valuations_have_no_decay_law` |
 
-Analysis of v_5(π - p/q).
+**B2: what those numbers rule out**
 
-**Key Finding**: v_5 also decays as O(1/log² q), independent of 2-adic effects.
+A valuation of an integer is a non-negative integer. For 10ⁿ it is exactly n — linear with slope 1,
+no fluctuation — so it cannot generate a window that fluctuates like log² n; over the convergent
+denominators it is zero most of the time, which is not a decay to zero at rate 1/log² q either. The
+n-dependence of κ is archimedean (§3.2.1: κ = r(n) + 1, a digit-run length).
 
-**Combined Effect**: Dual p-adic contributions require handling both 2 and 5, establishing base-10 as "worst case" among prime-power bases.
+**B3: the base comparison, stated without a bound**
+
+Base 16 = 2⁴ has a single prime divisor, so one congruence modulo 2^t determines the tail; base
+10 = 2·5 splits into two independent conditions by ℤ/10ℤ ≅ ℤ/2ℤ × ℤ/5ℤ (Proposition 3). That is a
+difference in the shape of the available technique, not a cost lower bound — and base 10 is not a
+prime-power base, so "worst case among prime-power bases" is not a well-posed comparison.
 
 ---
 
@@ -886,25 +989,59 @@ def series_sum(b, prec):
             k += 1
 ```
 
-**C2: Carry-Isolation Measurement**
+**C2: κ read off the digit string**
+
+The snippet that used to sit here swept a precision range and returned the first stable
+`extra_prec`; nothing like it was ever run, and it could not distinguish a real window from the
+tolerance it was given (§3.2.2). This is the code in `scripts/kappa_measure.py` that produced
+§3.2.4 — exact integers, no tolerance anywhere:
 
 ```python
-def measure_kappa(n, precision_range):
-    for extra_prec in precision_range:
-        digit = compute_digit(n, prec=n + extra_prec)
-        if stable(digit, extra_prec):
-            return extra_prec
-    return -1  # Not converged
+def run_lengths(digits):
+    """Length of the 0-run and of the 9-run starting at each index."""
+    n = len(digits); zeros = [0]*n; nines = [0]*n; zc = nc = 0
+    for i in range(n-1, -1, -1):
+        ch = digits[i]
+        zc = zc + 1 if ch == "0" else 0
+        nc = nc + 1 if ch == "9" else 0
+        zeros[i], nines[i] = zc, nc
+    return zeros, nines
+
+def kappa_table(digits, positions):
+    """kappa(n) and a censoring flag for n = 1..positions; kappa = r + 1 (§3.2.1)."""
+    zeros, nines = run_lengths(digits); L = len(digits)
+    kap = [0]*(positions+1); cen = [0]*(positions+1)
+    for n in range(1, positions+1):
+        r = zeros[n] or nines[n]
+        if r >= L - n:          # run reaches the end of what was computed
+            cen[n] = 1
+        kap[n] = r + 1
+    return kap, cen
 ```
 
-**C3: p-adic Analysis**
+The digits come from `chudnovsky_scaled`, Chudnovsky with binary splitting in integers, so
+`digits[i] == str((10**i * pi) // 1 % 10)` is exact up to a verified positional cross-check (K1);
+`tests/test_kappa.py` additionally pins κ against the interval definition (∗) at planted boundaries
+and fails if the instrument is replaced by a constant or by `int(log(n)**2)`.
+
+**C3: p-adic valuations**
+
+The snippet here was `def p_adic_valuation(number, prime, precision): ... pass` — an unimplemented
+stub presented as the source of Theorem 3 (§3.3). What was actually computed is two lines of
+exact-integer arithmetic, and its result contradicts the decay law that was claimed:
 
 ```python
-def p_adic_valuation(number, prime, precision):
-    """Compute v_p(number - approximation)"""
-    # Implementation details
-    pass
+def vp(m, p):                      # v_p of a nonzero integer
+    m, c = abs(int(m)), 0
+    while m % p == 0:
+        m //= p; c += 1
+    return c
+
+vp(10**n, 2) == vp(10**n, 5) == n  # for n = 10, 10**2, 10**3, 10**4, 10**5
 ```
+
+No valuation of π − p/q appears anywhere: v_p is defined on nonzero rationals only, and the
+continued-fraction denominators give v_2 = 0 at 15 of the first 24 convergents (Appendix B).
 
 ---
 

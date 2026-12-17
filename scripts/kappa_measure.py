@@ -421,7 +421,7 @@ def run_controls(ours: str, k1: dict) -> tuple[dict, bool]:
     return gates, ok
 
 
-def main() -> int:
+def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--positions", type=int, default=100_000)
     ap.add_argument("--margin", type=int, default=80,
@@ -431,7 +431,7 @@ def main() -> int:
                     help="digits of the long run re-checked against mpmath (gate K6)")
     ap.add_argument("--selftest", action="store_true")
     ap.add_argument("--out", default=None)
-    args = ap.parse_args()
+    args = ap.parse_args(argv)
 
     if hasattr(sys, "set_int_max_str_digits"):
         need = args.positions + args.margin + 1000

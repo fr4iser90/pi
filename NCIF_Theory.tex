@@ -36,9 +36,9 @@ This paper introduces Non-Carry Information Fields (NCIF), a mathematical framew
 
 Through information-theoretic analysis, we demonstrate that practical NCIF implementation requires either oracle access or preprocessing costs exceeding the number's Kolmogorov complexity. For $\pi$ in base 10, we establish that True NCIF existence remains open and equivalent to oracle existence.
 
-We present systematic investigations: (1) an integer-relation (PSLQ) search for base-10 BBP-type formulas finds no relation of coefficient height $\le 10^{12}$ ($10^{15}$ at 300 decimal digits) over 2{,}374{,}320 declared candidates; (2) carry-isolation analysis establishes $\kappa(n) \in \Omega(\log^2 n)$; (3) $p$-adic barrier analysis for $p \in \{2,5\}$ demonstrates why base-10 extraction is fundamentally more costly than base-16.
+We present systematic investigations: (1) an integer-relation (PSLQ) search for base-10 BBP-type formulas finds no relation of coefficient height $\le 10^{12}$ ($10^{15}$ at 300 decimal digits) over 2{,}374{,}320 declared candidates; (2) a carry-isolation measurement over the first $10^6$ positions of $\pi$ gives mean window $\kappa = 1.222286$ and maximum 7 --- the value equidistribution predicts --- so precision is not the obstruction; the general bound is the one-sided $\kappa(x,n) \le (\mu(x)-1+\epsilon)n + 1$, and no super-logarithmic lower bound is known for $\pi$; (3) $p$-adic structure for $p \in \{2,5\}$ describes why base-10 extraction lacks the single-prime shape that makes base-16 work, without a formal lower bound.
 
-Our meta-theorem establishes conditional impossibility: base-10 $O(\log n)$ extraction for $\pi$ is impossible under standard assumptions unless either a base-10 BBP formula exists or True NCIF exists. Current $O(n \log^3 n)$ methods via Chudnovsky are near-optimal.
+Our meta-theorem establishes conditional impossibility: base-10 $O(\log n)$ extraction for $\pi$ is impossible under standard assumptions unless either a base-10 BBP formula exists or True NCIF exists. Its precision premise is conditional: a uniform window of width $w(n)$ at every position requires $\lVert 10^n\pi\rVert \ge 10^{-w(n)}$, which is not known for $\pi$ and is not supplied by normality. The best known method remains Chudnovsky at $O(n \log^3 n)$ bit complexity for the required prefix; optimality is not proved.
 \end{abstract}
 
 \keywords{Computational complexity \and Information theory \and Oracle complexity \and Digital extraction \and NCIF \and p-adic analysis}
@@ -103,16 +103,40 @@ combinations''. That run summed in double precision against a $10^{-30}$ accepta
 threshold, which is unreachable by construction, and PSLQ was never executed; it is
 retracted in Section~3.1.1 of \texttt{NCIF\_Theory.md}.
 
-\subsection{Carry-Isolation Analysis}
-Carry isolation experiments yield:
-\[
-\kappa(n) \in \Omega(\log^2 n)
-\]
-showing that each digit requires a logarithmic precision window.
+\subsection{Carry-Isolation Measurement}
+With $d_n(x)=\lfloor 10^n x\rfloor \bmod 10$, an approximation of error $10^{-(n+\delta)}$
+determines $d_n(x)$ iff $10^{-\delta} < \min(f_n, 1-f_n)$, $f_n=\{10^n x\}$; the minimal such
+$\delta$ is $\kappa(x,n)$. This equals $r(n)+1$, where $r(n)$ is the length of the run of 0s or 9s
+starting directly after position $n$, so $\kappa$ is read off exact digits. Over $n=1\dots10^6$ of
+$\pi$ (Chudnovsky in integers, seven gates): mean $\kappa = 1.222286$, maximum 7 at $n=761$ and
+$n=193033$ --- the values equidistribution predicts (mean $1.2222\ldots$).
 
-\subsection{p-adic Barriers}
-Due to $2$-adic and $5$-adic components, dual carry propagation implies 
-$\kappa(n) \in \Omega(\log^2 n)$ for both, jointly confirming structural barriers.
+\textbf{Proposition 2 (upper bound).} \emph{For irrational $x$ of finite irrationality measure
+$\mu(x)$ and every $\epsilon>0$, $\kappa(x,n) \le (\mu(x)-1+\epsilon)n + 1$ for all
+$n \ge n_0(x,\epsilon)$.} For $\pi$, $\mu(\pi)<\infty$ is classical, so the worst-case window is
+linear in $n$; no explicit constant is quoted because the repository carries no source for one.
+
+The claim $\kappa(n) \in \Omega(\log^2 n)$ is retracted: its only source was the placeholder
+\texttt{estimated\_extra = int(log(n)**2)} in\\ \texttt{phase2\_investigation1\_lis\_pslq.py}, which
+was never measured, and it fails at every measured $n \ge 5$. No lower bound beyond $\kappa \ge 1$
+is known for $\pi$; even $\kappa(\pi,n) \ge 2$ infinitely often would require infinitely many 0s
+and 9s in the decimal expansion of $\pi$. Data: \texttt{results/kappa\_measurement.json};
+instrument: \texttt{scripts/kappa\_measure.py}; tests: \texttt{tests/test\_kappa.py}.
+
+\subsection{p-adic Structure ($p \in \{2,5\}$)}
+$\mathbb{Z}/10\mathbb{Z} \cong \mathbb{Z}/2\mathbb{Z} \times \mathbb{Z}/5\mathbb{Z}$ makes $d_n$
+depend on two independent congruences, whereas base $16 = 2^4$ needs one; for a rational
+$a/10^k$, $v_2(a/10^k) = v_2(a) - k$ and likewise for 5.
+
+\textbf{Proposition 3 (structure, no bounds).} \emph{Base-10 extraction carries two independent
+congruence conditions; if the base is a prime power $b = p^m$, one congruence modulo $p^t$ suffices
+for the whole tail.}
+
+This is a difference in the shape of the available technique, not a cost lower bound. The earlier
+``dual $p$-adic barrier'' claim is retracted: no $p$-adic computation exists in the repository,
+$v_p(\pi - p/q)$ is not a defined quantity ($v_p$ is defined on nonzero rationals), and the surrogate
+that is defined is rigid --- $v_2(10^n) = v_5(10^n) = n$ exactly (Section~3.3 and Appendix B of
+\texttt{NCIF\_Theory.md}).
 
 \section{Meta-Theorem: Conditional Impossibility}
 \textbf{Theorem.}  
@@ -124,9 +148,18 @@ Under assumptions:
 \end{itemize}
 Then sublinear extraction ($O(\log n)$ or $O(1)$) for $\pi$ in base 10 is conditionally impossible.
 
+The reduction is the content of this section; it is not an unconditional lower bound. Its precision
+premise is an assumption, not a consequence of the three above: a window of width $w(n)$ that works
+at \emph{every} position requires $\lVert 10^n\pi\rVert \ge 10^{-w(n)}$ for all $n$, and normality
+fixes block densities, not the extremes. No argument is known that excludes a method outside the
+BBP/oracle forms above; that is assumed here, not concluded.
+
 \section{Discussion}
-The dual prime nature of base 10 ($2 \cdot 5$) enforces two independent carry propagations, which collectively make any direct extraction formula unfeasible.  
-Chudnovsky's $O(n \log^3 n)$ remains near-optimal.
+Base $10 = 2\cdot5$ splits $d_n$ into two independent congruences, base $16 = 2^4$ does not
+(Proposition 3); that describes the shape of the available techniques and is not a lower bound. The
+measured carry window is small (mean $\kappa = 1.222286$ over $10^6$ positions), so the cost of the
+known method sits in generating the prefix, not in carry isolation. Chudnovsky's $O(n \log^3 n)$ is
+the best \emph{known} approach; optimality is not proved.
 
 \section{Conclusion}
 NCIF theory formalizes the boundary between feasible and infeasible digit extraction.  
