@@ -296,15 +296,39 @@ reproduces the tabulated singular moduli; convergence under a +25-term cutoff.
 Two structural notes: the hypergeometric argument is z = −1728/c³ = −(12/c)³
 (a negative perfect cube, since 1728 = 12³) — a cubic/Weber-structure hint;
 and at the top rung E₂ = E₄ = E₆ = 1 to working precision (|q| ~ e^{−40}), so
-the CM-point Eisenstein values alone do NOT reveal the ₃F₂ — the identification
-(WHICH modular object each ₃F₂ equals) is still the open step.
+the CM-point Eisenstein values alone do NOT reveal the ₃F₂. The identification
+(which modular object each ₃F₂ equals) was the open step — **the literature
+check answered it**: the ₃F₂(1/6,1/2,5/6;1,1;·) is the local expansion Y of
+E₄ in h = 1/j (Hemmecke–Paule–Radu Eq. (92), holonomic existence per Y. Yang,
+Math. Z. 246:1–19, 2004); the CM-point evaluations come from the Sato
+construction at τ_N. See `results/trackb_literature_check.md`.
 
-Honest status of these hits: numerically verified identities, not yet proofs.
-Per §A.3 each needs symbolic certification (WZ pair or modular
-identification) before it counts as a theorem, plus a literature check to see
-which (if any) are new. And what they are NOT: these are π-computation
-(Ramanujan-type) identities at CM points, not base-10 digit-extraction
-formulas — the base-10 mapping of step 3's original target remains open.
+**Literature check done (2026-12-17, `results/trackb_literature_check.md`):
+the six identities are NOT new — the cube-ladder family is the classical
+Chudnovsky family.** Prior art: Chudnovsky–Chudnovsky family theorem (Ramanujan
+Revisited, Academic Press 1988, Eq. (1.4); Computer Algebra, Dekker 1989,
+Eq. (4.9)), made algorithmic and fully proven by Hemmecke–Paule–Radu (Ramanujan
+J. 2026, DOI 10.1007/s11139-026-01352-2, open access PMC12946297). Their
+Section 5 contains exactly our summand (Eq. (92): Y(z) = Σ(6n)!/((3n)!(n!)³)zⁿ,
+the local expansion of E₄ in 1/j), the family lemma (Lemma 5.2: Sato triples
+for every N ≥ 2 with j(τ_N) an integer cube iff 4N−1 is a Heegner number), and
+explicit members matching ours term-for-term (Eq. (95) = our d=67 identity;
+Eq. (87) = Chudnovsky). The QEta family list
+(https://hemmecke.github.io/qeta/tutorials/OneOverPiChudnovskyFamily.html)
+makes all six explicit (N = 2, 3, 5, 11, 17, 41 ↔ d = 7, 11, 19, 43, 67, 163;
+our d=43 relation is 3× the primitive one). The **d=2 null is explained**:
+family 2 (τ_N = i/√N type) carries the same rung with the OPPOSITE sign —
+Σ(28n+3)·summand·(1/8000)ⁿ = 5√5/π at 8000 = 20³ — while the family-1
+rational subfamily requires 4N−1 Heegner, which d=2 fails. The earlier
+"first novelty signal" (no one-identity-per-Heegner family found) is retracted:
+the literature indexes the family by level N (Sato triples), never by Heegner
+number, so keyword searches missed it. Certification is no longer a bottleneck
+for these six (HPR prove all family members rigorously). What remains ours:
+the independent gated rediscovery, the CM-table perfect-cube measurement, the
+systematic signed null — reproduction and mapping, not discovery. And what the
+identities are NOT: these are π-computation (Ramanujan-type) identities at CM
+points, not base-10 digit-extraction formulas — the base-10 mapping of step 3's
+original target remains open.
 
 Honest expectation: no known construction maps CM data to a base-10 BBP
 formula. Track B searches for whether one exists; the §3.3/§4 meta-theorem is
@@ -354,6 +378,12 @@ the prior against.
    `results/trackb_candidate_generation.json`: the Chudnovsky-shape summand
    at each convergent cube-ladder rung gives 6 verified Ramanujan-type π
    identities (d = 7, 11, 19, 43, 67, 163) and one null (d = 2); Chudnovsky
-   is the top rung, not an isolated miracle. Next: symbolic certification of
-   the six identities (WZ / modular identification, toolchain per item 4) and
-   a literature check; then the still-open base-10 mapping.
+   is the top rung, not an isolated miracle. **Update 2026-12-17: literature
+   check done — the family is known (Chudnovsky 1988/89; Hemmecke–Paule–Radu
+   2025/26 with full proofs; the QEta list makes all six members explicit), the
+   d=2 null is explained by the family-2 sign branch, and the modular
+   identification of the ₃F₂ is answered (HPR Eq. (92)).** Record:
+   `results/trackb_literature_check.md`. Remaining Track B targets: the
+   still-open base-10 mapping (against the §3.3/§4 meta-theorem prior), and —
+   only if pursuing identities outside the Chudnovsky family — the WZ toolchain
+   evaluation of item 4.
