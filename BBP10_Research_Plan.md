@@ -367,8 +367,11 @@ the prior against.
    artifact rejection) and prec 500 (rates + planted recovery, residual
    0.0 recomputed at prec 650); all five tiers exhausted the coefficient
    bound, zero verified hits. Record: `results/bbp10_expanded_search.json`.
-3. Draft the results as a new appendix (paper files untouched until the
-   owner decides).
+3. [drafted 2026-12-18] Results drafted as `APPENDIX_D_draft.md` (Track A
+   expanded-search null + series-search null; Track B CM table, six identities +
+   d=2 null, ₃F₂/Clausen structure, literature check — family known, novelty
+   retracted; Route A Eisenstein infrastructure). Paper files
+   (`NCIF_Theory.md`/`.tex`) untouched pending owner decision.
 4. Evaluate the WZ toolchain (Maple license vs freud vs custom
    rational-summand WZ).
 5. [CM table + first battery done 2026-12-17] Track B sprint. Part 1: CM
